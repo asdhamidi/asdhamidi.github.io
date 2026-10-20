@@ -9,7 +9,7 @@ const Home = ({}) => {
             <div>
                 <p className="content-title-1">Hey,</p>
                 <p className="content-title-1">I am Asad!
-                  <span className="otw-dot" aria-label="open to work" />
+                  {/* <span className="otw-dot" aria-label="open to work" /> */}
                 </p>
 
             </div>
