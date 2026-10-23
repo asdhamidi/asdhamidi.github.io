@@ -8,7 +8,7 @@ const About = ({}) => {
             I never quite mastered the art of talking about myself, but here's an attempt.
         </p>
         <p>
-            I'm an Associate Data Engineer at Deloitte USI where I solve data puzzles and wrestle pipelines into submission. My journey into tech was unexpected - a literature kid who took a wrong turn and somehow never looked back.
+            I'm a Data Craftsperson at Incubyte where I solve data puzzles and wrestle pipelines into submission. My journey into tech was unexpected - a literature kid who took a wrong turn and somehow never looked back.
         </p>
         <p>
             Turns out the wrong turn had a lot of side roads. I've spent years going down most of them - backend development, web dev, Linux, cloud, AI - not because the job required it, but because I couldn't help it.
