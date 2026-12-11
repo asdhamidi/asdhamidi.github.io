@@ -23,9 +23,9 @@ export default function Works() {
         <p id="projects-label" className="label">Projects</p>
         {projects.map((p) =>
           PROJECT_PAGES_ENABLED && p.caseStudy ? (
-            <Leader key={p.slug} to={`/work/${p.slug}`} title={p.name} aside={p.topic} />
+            <Leader key={p.slug} to={`/work/${p.slug}`} title={p.name} note={p.description} aside={p.topic} />
           ) : (
-            <Leader key={p.slug} href={p.repo} title={p.name} aside={`${p.topic} ↗`} />
+            <Leader key={p.slug} href={p.repo} title={p.name} note={p.description} aside={`${p.topic} ↗`} />
           )
         )}
       </section>

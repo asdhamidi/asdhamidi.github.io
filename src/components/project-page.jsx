@@ -50,9 +50,9 @@ export default function ProjectPage() {
       </article>
 
       <nav className="trail" aria-label="More work">
-        {caseStudy.writeUp && <Leader to={caseStudy.writeUp} title="Read the write-up" aside="→" />}
-        <Leader href={project.repo} title="Source on GitHub" aside="↗" />
-        {next && <Leader to={`/work/${next.slug}`} title={`Next — ${next.name}`} aside="→" />}
+        {caseStudy.writeUp && <Leader to={caseStudy.writeUp} title="Read the write-up" aside="blog →" />}
+        <Leader href={project.repo} title="Source on GitHub" aside="repo ↗" />
+        {next && <Leader to={`/work/${next.slug}`} title={next.name} aside="next project →" />}
       </nav>
     </>
   );

@@ -70,19 +70,17 @@ export function Footer() {
   );
 }
 
-// A dotted-leader row: the site's one signature detail.
+// A list row: small label on top (date, topic, author), the title under it,
+// and an optional note under the title.
 export function Leader({ to, href, title, note, aside, size = "md" }) {
   const body = (
     <>
-      <span className="leader__title">
-        {title}
-        {note && <span className="leader__note">{note}</span>}
-      </span>
-      <span className="leader__dots" aria-hidden="true" />
-      <span className="leader__aside">{aside}</span>
+      {aside && <span className="leader__aside">{aside}</span>}
+      <span className="leader__title">{title}</span>
+      {note && <span className="leader__note">{note}</span>}
     </>
   );
-  const className = `leader leader--${size}${note ? " leader--noted" : ""}`;
+  const className = `leader leader--${size}`;
   if (to) return <Link to={to} className={className}>{body}</Link>;
   if (href)
     return (
