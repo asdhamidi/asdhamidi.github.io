@@ -27,7 +27,7 @@ export default function ProjectPage() {
   return (
     <>
       <header className="article-head">
-        <ChapterMark name="work" label={`chapter ${chapter("work").number} · project`} />
+        <ChapterMark name="work" suffix=" · project" />
         <h1>{project.name}</h1>
         <p className="article-head__sub">{project.description}</p>
         <p className="article-head__meta">

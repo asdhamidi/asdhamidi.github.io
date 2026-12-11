@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ChapterMark, Leader } from "./layout";
-import { chapter } from "../data/chapters";
+import { CodeBlock, Fin, rehypeDropCap } from "./fx";
+import NotFound from "./not-found";
 import {
   getPostBySlug,
   getAdjacentPosts,
@@ -12,6 +13,34 @@ import {
   stripLeadingTitle,
 } from "../utils/posts";
 import useTitle from "../hooks/use-title";
+
+// Kept in its own component so scrolling re-renders only the bar, not the post.
+function ReadingProgress() {
+  const progress = useReadingProgress();
+  return <div className="reading-progress" style={{ width: `${progress}%` }} />;
+}
+
+// "↑ top" fades in once the reader is a good way down a long post.
+function BackToTop() {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShown(window.scrollY > 900);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <button
+      type="button"
+      className={`to-top${shown ? " is-shown" : ""}`}
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      tabIndex={shown ? 0 : -1}
+      aria-hidden={!shown}
+    >
+      ↑ top
+    </button>
+  );
+}
 
 function useReadingProgress() {
   const [progress, setProgress] = useState(0);
@@ -31,42 +60,37 @@ function useReadingProgress() {
 export default function BlogPost() {
   const { slug } = useParams();
   const post = getPostBySlug(slug);
-  const progress = useReadingProgress();
   useTitle(post ? post.title : "post not found");
 
   useEffect(() => {
     fetch("https://blog-api-h1by.vercel.app/visit", { method: "GET" }).catch(() => {});
   }, [slug]);
 
-  if (!post) {
-    return (
-      <section className="article-head">
-        <ChapterMark name="blog" />
-        <h1>post not found.</h1>
-        <Link to="/blog" className="mono-link">← back to the blog</Link>
-      </section>
-    );
-  }
+  if (!post) return <NotFound title="post not found." />;
 
   const { newer, older } = getAdjacentPosts(slug);
 
   return (
     <>
-      <div className="reading-progress" style={{ width: `${progress}%` }} />
+      <ReadingProgress />
       <header className="article-head">
-        <ChapterMark name="blog" label={`chapter ${chapter("blog").number} · ${formatMonth(post.date)}`} />
+        <ChapterMark name="blog" suffix={` · ${formatMonth(post.date)}`} />
         <h1>{post.title}</h1>
         {post.description && <p className="article-head__sub">{post.description}</p>}
         <p className="article-head__meta">{readingMinutes(post.content)} min read</p>
       </header>
 
       <article className="prose article">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{stripLeadingTitle(post.content)}</ReactMarkdown>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeDropCap]} components={{ pre: CodeBlock }}>
+          {stripLeadingTitle(post.content)}
+        </ReactMarkdown>
+        <Fin />
       </article>
 
+      <BackToTop />
       <nav className="trail" aria-label="More posts">
-        {older && <Leader to={`/blog/${older.slug}`} title={older.title} aside="← previous" />}
-        {newer && <Leader to={`/blog/${newer.slug}`} title={newer.title} aside="next →" />}
+        {older && <Leader to={`/blog/${older.slug}`} title={older.title} aside={<><span className="nudge nudge--left">←</span> previous</>} />}
+        {newer && <Leader to={`/blog/${newer.slug}`} title={newer.title} aside={<>next <span className="nudge nudge--right">→</span></>} />}
         <Leader to="/blog" title="all posts" aside="blog" />
       </nav>
     </>

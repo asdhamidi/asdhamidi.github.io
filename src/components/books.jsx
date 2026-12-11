@@ -9,7 +9,7 @@ export default function Books() {
     <Chapter name="books" intro="some books i recommend.">
       <div className="two-col">
         {books.map((b) => (
-          <Leader key={b.title} title={b.title} aside={b.author} size="sm" />
+          <Leader key={b.title} title={b.title} aside={b.author} asideBack={`${b.year} · ${b.genre}`} size="sm" />
         ))}
       </div>
     </Chapter>
