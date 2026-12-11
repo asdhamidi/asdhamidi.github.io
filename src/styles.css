@@ -56,8 +56,7 @@ p { margin: 0; }
 .label {
   font-family: var(--mono);
   font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--muted);
 }
 
@@ -96,7 +95,7 @@ p { margin: 0; }
   padding: 28px 0;
 }
 
-.site-header__brand { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.site-header__brand { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
 .wordmark { font-family: var(--serif); font-size: 24px; font-weight: 500; }
 
@@ -226,8 +225,7 @@ a.leader:hover .leader__aside { color: var(--accent); }
   color: var(--accent);
   font-family: var(--mono);
   font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 /* ---------- Articles (posts, and project pages when enabled) ---------- */
@@ -311,8 +309,23 @@ a.leader:hover .leader__aside { color: var(--accent); }
   .chapter { gap: 24px; }
   /* Links first, the "last pipeline run" line underneath. */
   .site-footer { flex-direction: column-reverse; align-items: flex-start; }
-  .site-header__nav,
-  .site-header__nav nav { gap: 18px; }
+  /* Phones: "asad." + path and the theme button on the first row,
+     the links spread evenly across the second row. */
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand toggle" "nav nav";
+    align-items: center;
+    gap: 6px 12px;
+  }
+  .site-header__brand { grid-area: brand; flex-wrap: nowrap; gap: 10px; min-width: 0; }
+  .site-header__nav { display: contents; }
+  .site-header__nav nav { grid-area: nav; justify-content: space-between; flex-wrap: nowrap; gap: 12px; max-width: 290px; }
+  .theme-toggle { grid-area: toggle; }
+  .crumb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Off the home page, the wordmark and path step down a size. */
+  .site-header--inner .wordmark { font-size: 20px; }
+  .site-header--inner .crumb { font-size: 11px; }
   .intro h1 { font-size: 46px; }
   .intro__head { gap: 18px; }
   .intro__pic { width: 80px; height: 80px; }
@@ -328,7 +341,6 @@ a.leader:hover .leader__aside { color: var(--accent); }
 @media (max-width: 420px) {
   .intro h1 { font-size: 40px; }
   .intro__pic { width: 68px; height: 68px; }
-  .site-header__nav nav { gap: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

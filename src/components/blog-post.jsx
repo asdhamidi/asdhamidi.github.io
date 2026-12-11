@@ -42,7 +42,7 @@ export default function BlogPost() {
     return (
       <section className="article-head">
         <ChapterMark name="blog" />
-        <h1>Post not found.</h1>
+        <h1>post not found.</h1>
         <Link to="/blog" className="mono-link">← back to the blog</Link>
       </section>
     );
@@ -54,7 +54,7 @@ export default function BlogPost() {
     <>
       <div className="reading-progress" style={{ width: `${progress}%` }} />
       <header className="article-head">
-        <ChapterMark name="blog" label={`Chapter ${chapter("blog").number} · ${formatMonth(post.date)}`} />
+        <ChapterMark name="blog" label={`chapter ${chapter("blog").number} · ${formatMonth(post.date)}`} />
         <h1>{post.title}</h1>
         {post.description && <p className="article-head__sub">{post.description}</p>}
         <p className="article-head__meta">{readingMinutes(post.content)} min read</p>
@@ -67,7 +67,7 @@ export default function BlogPost() {
       <nav className="trail" aria-label="More posts">
         {older && <Leader to={`/blog/${older.slug}`} title={older.title} aside="← previous" />}
         {newer && <Leader to={`/blog/${newer.slug}`} title={newer.title} aside="next →" />}
-        <Leader to="/blog" title="All posts" aside="blog" />
+        <Leader to="/blog" title="all posts" aside="blog" />
       </nav>
     </>
   );

@@ -9,8 +9,9 @@ export function Header({ theme, toggleTheme }) {
   // Breadcrumb: every segment but the last links back up the path.
   const parts = pathname.replace(/\/$/, "").split("/").filter(Boolean);
 
+
   return (
-    <header className="site-header">
+    <header className={`site-header${parts.length ? " site-header--inner" : ""}`}>
       <div className="site-header__brand">
         <Link to="/" className="wordmark">
           asad<span className="accent">.</span>
@@ -96,7 +97,7 @@ export function ChapterMark({ name, label }) {
   return (
     <div className="chapter-mark">
       <Icon name={name} />
-      <span>{label ?? `Chapter ${c.number}`}</span>
+      <span>{label ?? `chapter ${c.number}`}</span>
     </div>
   );
 }

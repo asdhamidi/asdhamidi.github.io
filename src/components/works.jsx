@@ -6,9 +6,9 @@ export default function Works() {
   useTitle("work");
 
   return (
-    <Chapter name="work" intro="Where I have worked, and what I have built on the side.">
+    <Chapter name="work" intro="where i have worked, and what i have built on the side.">
       <section className="group" aria-labelledby="experience-label">
-        <p id="experience-label" className="label">Experience</p>
+        <p id="experience-label" className="label">experience</p>
         {experience.map((job) => (
           <Leader
             key={job.company}
@@ -20,7 +20,7 @@ export default function Works() {
       </section>
 
       <section className="group" aria-labelledby="projects-label">
-        <p id="projects-label" className="label">Projects</p>
+        <p id="projects-label" className="label">projects</p>
         {projects.map((p) =>
           PROJECT_PAGES_ENABLED && p.caseStudy ? (
             <Leader key={p.slug} to={`/work/${p.slug}`} title={p.name} note={p.description} aside={p.topic} />

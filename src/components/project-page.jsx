@@ -27,7 +27,7 @@ export default function ProjectPage() {
   return (
     <>
       <header className="article-head">
-        <ChapterMark name="work" label={`Chapter ${chapter("work").number} · Project`} />
+        <ChapterMark name="work" label={`chapter ${chapter("work").number} · project`} />
         <h1>{project.name}</h1>
         <p className="article-head__sub">{project.description}</p>
         <p className="article-head__meta">
@@ -50,8 +50,8 @@ export default function ProjectPage() {
       </article>
 
       <nav className="trail" aria-label="More work">
-        {caseStudy.writeUp && <Leader to={caseStudy.writeUp} title="Read the write-up" aside="blog →" />}
-        <Leader href={project.repo} title="Source on GitHub" aside="repo ↗" />
+        {caseStudy.writeUp && <Leader to={caseStudy.writeUp} title="read the write-up" aside="blog →" />}
+        <Leader href={project.repo} title="source on GitHub" aside="repo ↗" />
         {next && <Leader to={`/work/${next.slug}`} title={next.name} aside="next project →" />}
       </nav>
     </>

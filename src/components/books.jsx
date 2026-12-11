@@ -6,7 +6,7 @@ export default function Books() {
   useTitle("books");
 
   return (
-    <Chapter name="books" intro="Some books I recommend.">
+    <Chapter name="books" intro="some books i recommend.">
       <div className="two-col">
         {books.map((b) => (
           <Leader key={b.title} title={b.title} aside={b.author} size="sm" />
