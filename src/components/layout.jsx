@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Icon from "./icon";
 import { chapters, chapter } from "../data/chapters";
@@ -10,17 +9,9 @@ export function Header({ theme, toggleTheme }) {
   // Breadcrumb: every segment but the last links back up the path.
   const parts = pathname.replace(/\/$/, "").split("/").filter(Boolean);
 
-  // On phones the nav scrolls sideways; keep the current section in view.
-  const navRef = useRef(null);
-  useEffect(() => {
-    const nav = navRef.current;
-    const active = nav?.querySelector(".nav-link.active");
-    if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return;
-    nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
-  }, [pathname]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${parts.length ? " site-header--inner" : ""}`}>
       <div className="site-header__brand">
         <Link to="/" className="wordmark">
           asad<span className="accent">.</span>
@@ -41,7 +32,7 @@ export function Header({ theme, toggleTheme }) {
         )}
       </div>
       <div className="site-header__nav">
-        <nav aria-label="Main" ref={navRef}>
+        <nav aria-label="Main">
           {chapters.map((c) => (
             <NavLink key={c.key} to={c.path} className="nav-link">
               {c.title}
