@@ -40,6 +40,7 @@ export default function Home() {
                 <span>dev</span>
                 <span>staging</span>
                 <span>prod</span>
+                <span>Deloitte</span>
                 <span>Incubyte</span>
               </span>
             </span>
