@@ -311,9 +311,25 @@ a.leader:hover .leader__aside { color: var(--accent); }
   .chapter { gap: 24px; }
   /* Links first, the "last pipeline run" line underneath. */
   .site-footer { flex-direction: column-reverse; align-items: flex-start; }
-  /* Nav gets its own row on phones: spread the links across the full width. */
-  .site-header__nav { width: 100%; gap: 18px; }
-  .site-header__nav nav { flex: 1; justify-content: space-between; gap: 12px; }
+  /* One header row on phones: wordmark and path on the left, links scroll
+     sideways in the space left over, theme button pinned at the end. */
+  .site-header { flex-wrap: nowrap; gap: 14px; }
+  .site-header__brand { flex-wrap: nowrap; gap: 10px; min-width: 0; flex-shrink: 1; }
+  .crumb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 34vw; }
+  .site-header__nav { flex: 1 1 0; min-width: 0; justify-content: flex-end; flex-wrap: nowrap; gap: 6px; }
+  .site-header__nav nav {
+    position: relative; /* so link offsets are measured from the nav */
+    flex-wrap: nowrap;
+    gap: 18px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 16px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 16px), transparent);
+    padding: 0 12px;
+  }
+  .site-header__nav nav::-webkit-scrollbar { display: none; }
+  .nav-link { white-space: nowrap; }
   .intro h1 { font-size: 46px; }
   .intro__head { gap: 18px; }
   .intro__pic { width: 80px; height: 80px; }
