@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Icon from "./icon";
-import { Odometer, ThemeIcon, reduceMotion } from "./fx";
+import { CountUp, Odometer, ThemeIcon, reduceMotion } from "./fx";
 import { chapters, chapter } from "../data/chapters";
 import { links } from "../data/site";
 import resumePDF from "../assets/Asadullah_Hamidi_Resume.pdf";
@@ -38,7 +38,7 @@ export function Header({ theme, toggleTheme }) {
           <span className="wordmark__dot accent">.</span>
         </Link>
         {parts.length > 0 && (
-          <nav className="crumb" aria-label="Breadcrumb" key={pathname} style={{ "--chars": crumbChars }}>
+          <nav className="crumb" aria-label="Breadcrumb" key={pathname} style={{ "--chars": crumbChars, "--dur": `${Math.min(crumbChars * 30, 280)}ms` }}>
             {parts.map((part, i) => {
               const to = "/" + parts.slice(0, i + 1).join("/");
               const last = i === parts.length - 1;
@@ -57,7 +57,7 @@ export function Header({ theme, toggleTheme }) {
           {chapters.map((c) => (
             <NavLink key={c.key} to={c.path} className="nav-link">
               {c.title}
-              {c.count !== null && <sup>{c.count}</sup>}
+              {c.count !== null && <sup><CountUp value={c.count} /></sup>}
             </NavLink>
           ))}
           {bar && (

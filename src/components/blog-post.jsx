@@ -10,6 +10,7 @@ import {
   getAdjacentPosts,
   formatMonth,
   readingMinutes,
+  wordCount,
   stripLeadingTitle,
 } from "../utils/posts";
 import useTitle from "../hooks/use-title";
@@ -77,7 +78,17 @@ export default function BlogPost() {
         <ChapterMark name="blog" suffix={` · ${formatMonth(post.date)}`} />
         <h1>{post.title}</h1>
         {post.description && <p className="article-head__sub">{post.description}</p>}
-        <p className="article-head__meta">{readingMinutes(post.content)} min read</p>
+        <p className="article-head__meta">
+          {/* Hover or focus swaps the estimate for the word count. */}
+          <span className="flip flip--self" tabIndex={0}>
+            <span className="flip__inner">
+              <span className="flip__face">{readingMinutes(post.content)} min read</span>
+              <span className="flip__face flip__face--back">
+                ~{(Math.round(wordCount(post.content) / 10) * 10).toLocaleString("en-US")} words
+              </span>
+            </span>
+          </span>
+        </p>
       </header>
 
       <article className="prose article">

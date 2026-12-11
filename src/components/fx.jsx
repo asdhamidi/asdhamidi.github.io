@@ -5,6 +5,27 @@ import { useEffect, useRef, useState } from "react";
 
 export const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
+// A number that counts up from 0 the first time the site loads, then
+// stays put on later page changes.
+let countedUp = false;
+export function CountUp({ value }) {
+  const [n, setN] = useState(countedUp || reduceMotion() ? value : 0);
+  useEffect(() => {
+    if (countedUp || reduceMotion()) return;
+    let raf;
+    const start = performance.now() + 250;
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 700));
+      setN(Math.round(value * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) raf = requestAnimationFrame(tick);
+      else countedUp = true;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <span aria-label={value}>{n}</span>;
+}
+
 // "02" rolls up from 00 like an odometer: each digit spins one full turn
 // and stops on its value.
 export function Odometer({ value }) {

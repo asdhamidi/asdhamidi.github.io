@@ -100,7 +100,8 @@ p { margin: 0; }
 
 .site-header__brand { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
-.wordmark { font-family: var(--serif); font-size: 24px; font-weight: 500; display: inline-flex; align-items: baseline; }
+/* Same mono face as the inner-page "a./path", so "asad." and "a." match. */
+.wordmark { font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; display: inline-flex; align-items: baseline; }
 
 /* Hover: the dot gives a small pulse. Off the home page the wordmark is
    folded to "a." and "sad" slides out on hover, reading "asad." again. */
@@ -152,6 +153,7 @@ p { margin: 0; }
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 400;
+  font-variant-numeric: tabular-nums; /* counting up doesn't shift the nav */
   margin-left: 2px;
   color: var(--muted);
 }
@@ -495,7 +497,7 @@ a.leader:hover .leader__aside,
 .nav-bar.is-off { opacity: 0; }
 
 /* 5. Path types itself in after "a." on every page change. */
-.crumb { clip-path: inset(0 100% 0 0); animation: type-in calc(var(--chars, 6) * 38ms) steps(var(--chars, 6), end) 0.1s forwards; }
+.crumb { clip-path: inset(0 100% 0 0); animation: type-in var(--dur, 240ms) steps(var(--chars, 6), end) 0.05s forwards; }
 @keyframes type-in { to { clip-path: inset(0 0 0 0); } }
 
 /* 10. "Incubyte" rolls in like a slot machine reel. */
@@ -573,6 +575,9 @@ a.leader:hover .leader__text::after { opacity: 1; transform: none; }
 .flip__face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .flip__face--back { transform: rotateX(180deg); color: var(--accent); }
 .leader:hover .flip__inner { transform: rotateX(180deg); }
+/* A flip that turns on its own hover or focus (post reading time). */
+.flip--self { display: inline-block; cursor: default; outline: none; }
+.flip--self:hover .flip__inner, .flip--self:focus-visible .flip__inner { transform: rotateX(180deg); }
 
 /* 23. A large drop cap opens each post. */
 .dropcap {
@@ -620,8 +625,10 @@ a.leader:hover .leader__text::after { opacity: 1; transform: none; }
 [data-theme="dark"] .theme-icon__core { transform: scale(1); }
 [data-theme="dark"] .theme-icon__cut { transform: none; }
 [data-theme="dark"] .theme-icon__rays { opacity: 0; transform: rotate(-45deg) scale(0.6); }
-.theme-toggle:hover .theme-icon { transform: rotate(-20deg); }
-.theme-icon { transition: transform 0.3s ease; }
+/* Hover: the sun's rays turn slowly; the moon tilts a little. */
+.theme-icon { transition: transform 0.4s ease; }
+:root:not([data-theme="dark"]) .theme-toggle:hover .theme-icon__rays { transform: rotate(45deg); transition-duration: 1.2s; }
+[data-theme="dark"] .theme-toggle:hover .theme-icon { transform: rotate(-15deg); }
 
 /* 31. Konami code: terminal mode. */
 [data-mode="terminal"] {
