@@ -3,6 +3,15 @@ import { DagIcon } from "./fx";
 import { experience, projects, PROJECT_PAGES_ENABLED } from "../data/site";
 import useTitle from "../hooks/use-title";
 
+// "Nov 2023" – "Oct 2026" → "2y 11m"; "now" counts to today.
+function tenure(from, to) {
+  const at = (s) => (s === "now" ? new Date() : new Date(`1 ${s}`));
+  const a = at(from), b = at(to);
+  const months = Math.max(1, (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth());
+  const y = Math.floor(months / 12), m = months % 12;
+  return [y && `${y}y`, m && `${m}m`].filter(Boolean).join(" ");
+}
+
 export default function Works() {
   useTitle("work");
 
@@ -16,6 +25,7 @@ export default function Works() {
             title={job.company}
             note={`${job.role} · ${job.place}`}
             aside={`${job.from} – ${job.to}`}
+            asideBack={tenure(job.from, job.to)}
           />
         ))}
       </section>

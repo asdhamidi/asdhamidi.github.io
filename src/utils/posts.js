@@ -80,9 +80,13 @@ export function formatMonth(dateStr, style = "long") {
   return new Date(year, month - 1, day || 1).toLocaleString("en-GB", { month: style, year: "numeric" });
 }
 
+// Prose words only: code blocks are skimmed, not read.
+export function wordCount(markdown) {
+  return markdown.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
+}
+
 export function readingMinutes(markdown) {
-  const words = markdown.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 220));
+  return Math.max(1, Math.round(wordCount(markdown) / 220));
 }
 
 // Posts open with "# Title"; the page header already shows it.
