@@ -311,8 +311,9 @@ a.leader:hover .leader__aside { color: var(--accent); }
   .chapter { gap: 24px; }
   /* Links first, the "last pipeline run" line underneath. */
   .site-footer { flex-direction: column-reverse; align-items: flex-start; }
-  .site-header__nav,
-  .site-header__nav nav { gap: 18px; }
+  /* Nav gets its own row on phones: spread the links across the full width. */
+  .site-header__nav { width: 100%; gap: 18px; }
+  .site-header__nav nav { flex: 1; justify-content: space-between; gap: 12px; }
   .intro h1 { font-size: 46px; }
   .intro__head { gap: 18px; }
   .intro__pic { width: 80px; height: 80px; }
@@ -328,7 +329,6 @@ a.leader:hover .leader__aside { color: var(--accent); }
 @media (max-width: 420px) {
   .intro h1 { font-size: 40px; }
   .intro__pic { width: 68px; height: 68px; }
-  .site-header__nav nav { gap: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
