@@ -167,6 +167,10 @@ p { margin: 0; }
 }
 .leader--sm .leader__title { font-size: 19px; }
 .chapter--books .leader__title { font-family: var(--book); }
+.leader__note { display: block; margin-top: 4px; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+.group { display: flex; flex-direction: column; }
+.group + .group { margin-top: 48px; }
+.group .label { margin: 0 0 4px; }
 
 .leader__dots {
   flex: 1 1 40px;
@@ -328,6 +332,10 @@ a.leader:hover .leader__aside { transform: translateX(3px); }
 @media (max-width: 420px) {
   .leader__aside { white-space: normal; text-align: right; max-width: 42%; line-height: 1.4; }
   .leader__dots { min-width: 16px; }
+  /* Rows with a note (jobs): stack the dates under the role instead of squeezing them in. */
+  .leader--noted { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .leader--noted .leader__dots { display: none; }
+  .leader--noted .leader__aside { max-width: none; text-align: left; padding: 0; }
   .intro h1 { font-size: 40px; }
   .intro__pic { width: 68px; height: 68px; }
   .site-header__nav nav { gap: 14px; }

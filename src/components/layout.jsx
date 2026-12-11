@@ -71,15 +71,18 @@ export function Footer() {
 }
 
 // A dotted-leader row: the site's one signature detail.
-export function Leader({ to, href, title, aside, size = "md" }) {
+export function Leader({ to, href, title, note, aside, size = "md" }) {
   const body = (
     <>
-      <span className="leader__title">{title}</span>
+      <span className="leader__title">
+        {title}
+        {note && <span className="leader__note">{note}</span>}
+      </span>
       <span className="leader__dots" aria-hidden="true" />
       <span className="leader__aside">{aside}</span>
     </>
   );
-  const className = `leader leader--${size}`;
+  const className = `leader leader--${size}${note ? " leader--noted" : ""}`;
   if (to) return <Link to={to} className={className}>{body}</Link>;
   if (href)
     return (

@@ -12,6 +12,24 @@ export const links = {
   substack: "https://thewrongturn.substack.com/",
 };
 
+// Roles, newest first. Shown at the top of the Work chapter.
+export const experience = [
+  {
+    company: "Incubyte",
+    role: "Data Craftsperson",
+    place: "Remote",
+    from: "Oct 2026",
+    to: "now",
+  },
+  {
+    company: "Deloitte USI",
+    role: "Associate Data Engineer",
+    place: "Hyderabad",
+    from: "Nov 2023",
+    to: "Oct 2026",
+  },
+];
+
 export const projects = [
   {
     slug: "wingwatch",
