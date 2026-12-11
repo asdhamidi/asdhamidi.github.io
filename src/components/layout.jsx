@@ -147,7 +147,6 @@ function PipelineRun() {
       onClick={log}
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), log())}
     >
-      <span className="status-dot" aria-hidden="true" />
       last pipeline run:{" "}
       <time dateTime={lastRunIso} className={`colophon__time${iso ? " is-iso" : ""}`}>
         {text}
