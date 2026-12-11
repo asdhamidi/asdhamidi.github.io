@@ -500,7 +500,7 @@ a.leader:hover .leader__aside,
 
 /* 10. "Incubyte" rolls in like a slot machine reel. */
 .slot { display: inline-block; height: 1.75em; overflow: hidden; vertical-align: top; }
-.slot__reel { display: flex; flex-direction: column; transform: translateY(-5.25em); animation: slot-roll 1.6s cubic-bezier(0.3, 1.25, 0.4, 1) 1s both; }
+.slot__reel { display: flex; flex-direction: column; transform: translateY(-7em); animation: slot-roll 1.6s cubic-bezier(0.3, 1.25, 0.4, 1) 1s both; }
 .slot__reel > span { height: 1.75em; line-height: 1.75em; }
 @keyframes slot-roll { from { transform: translateY(0); } }
 
