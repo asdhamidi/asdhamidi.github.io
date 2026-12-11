@@ -1,4 +1,5 @@
 import { Chapter, Leader } from "./layout";
+import { DagIcon } from "./fx";
 import { experience, projects, PROJECT_PAGES_ENABLED } from "../data/site";
 import useTitle from "../hooks/use-title";
 
@@ -25,7 +26,7 @@ export default function Works() {
           PROJECT_PAGES_ENABLED && p.caseStudy ? (
             <Leader key={p.slug} to={`/work/${p.slug}`} title={p.name} note={p.description} aside={p.topic} />
           ) : (
-            <Leader key={p.slug} href={p.repo} title={p.name} note={p.description} aside={`${p.topic} ↗`} />
+            <Leader key={p.slug} href={p.repo} title={p.name} note={p.description} aside={<><DagIcon />{p.topic} ↗</>} />
           )
         )}
       </section>

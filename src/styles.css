@@ -137,14 +137,14 @@ p { margin: 0; }
 .site-header--inner .crumb__sep { margin: 0 3px; }
 /* Lowercase "a" has no ascender, so it reads smaller than "/blog" at the
    same size: give it a touch more size and weight to look equal. */
-.site-header--inner .wordmark { font-size: 16px; font-weight: 600; }
+.site-header--inner .wordmark { font-size: 18px; font-weight: 600; }
 .crumb a { color: var(--muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color 0.15s, text-decoration-color 0.15s; }
 .crumb a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 .site-header__nav { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
 .site-header__nav nav { display: flex; gap: 26px; flex-wrap: wrap; }
 
-.nav-link { font-size: 14px; padding: 10px 0; transition: color 0.15s ease; }
+.nav-link { font-size: 15px; padding: 10px 0; transition: color 0.15s ease; }
 .nav-link:hover { color: var(--accent); }
 .nav-link.active { color: var(--accent); font-weight: 600; }
 .nav-link sup {
@@ -169,7 +169,7 @@ p { margin: 0; }
   cursor: pointer;
   transition: color 0.15s ease, transform 0.3s ease;
 }
-.theme-toggle:hover { color: var(--accent); transform: rotate(180deg); }
+.theme-toggle:hover { color: var(--accent); }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -183,7 +183,9 @@ p { margin: 0; }
   font-size: 13px;
   color: var(--muted);
 }
-.colophon { font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; opacity: 0.8; }
+.colophon { font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; opacity: 0.8; cursor: default; }
+.colophon__time { transition: color 0.2s ease; }
+.colophon__time.is-iso { color: var(--accent); }
 .site-footer__links { display: flex; gap: 20px; flex-wrap: wrap; }
 .site-footer__links a:hover { color: var(--accent); }
 
@@ -246,6 +248,49 @@ a.leader:hover .leader__aside,
   object-fit: cover;
   filter: grayscale(0.15);
 }
+/* Photo ring: drawn clockwise from the top on hover, then erased. */
+.intro__pic-wrap { position: relative; display: inline-flex; flex-shrink: 0; border-radius: 50%; }
+.intro__ring {
+  position: absolute;
+  inset: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.intro__ring circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.intro__pic-wrap:hover .intro__ring { animation: ring-spin 1.2s cubic-bezier(0.6, 0, 0.4, 1); }
+.intro__pic-wrap:hover .intro__ring circle { animation: ring-draw 1.2s cubic-bezier(0.6, 0, 0.4, 1); }
+@keyframes ring-draw {
+  0%   { stroke-dashoffset: 100; }
+  50%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -100; }
+}
+@keyframes ring-spin {
+  from { transform: rotate(-90deg); }
+  to   { transform: rotate(270deg); }
+}
+
+/* Greeting: the "." drops away and a "!" springs up in its place. */
+.bang { display: inline-grid; }
+.bang > span { grid-area: 1 / 1; transform-origin: 50% 90%; transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.bang__mark { opacity: 0; transform: translateY(0.15em) scale(0.4); }
+.intro__greet:hover .bang__dot { opacity: 0; transform: scale(0.3); }
+.intro__greet:hover .bang__mark { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__pic-wrap:hover .intro__ring,
+  .intro__pic-wrap:hover .intro__ring circle { animation: none; }
+  .bang > span { transition: none; }
+}
+
 .intro__body { color: var(--muted); max-width: 620px; }
 /* The tagline reads as the first line of the paragraphs under it. */
 .intro__line { font-size: 20px; line-height: 1.6; color: var(--muted); max-width: 620px; }
@@ -372,7 +417,7 @@ a.leader:hover .leader__aside,
   .crumb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* Off the home page, the wordmark and path step down a size. */
   .site-header--inner .crumb { font-size: 13px; }
-  .site-header--inner .wordmark { font-size: 15px; }
+  .site-header--inner .wordmark { font-size: 17px; }
   .intro h1 { font-size: 46px; }
   .intro__head { gap: 18px; }
   .intro__pic { width: 80px; height: 80px; }
@@ -393,3 +438,296 @@ a.leader:hover .leader__aside,
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* ======================================================================
+   Micro-animations
+   ====================================================================== */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 1. Page load: blocks rise and fade in one after another. Each page
+   remounts on navigation, so this replays per page. */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+:is(.intro, .chapter__head, .article-head, .not-found) > *,
+.intro__head > *,
+.chapter__body > :not(.group):not(.two-col),
+.group > *,
+.two-col > *,
+.article,
+.trail {
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc((var(--base, 0) + var(--i, 0)) * 45ms);
+}
+.chapter__body { --base: 3; }
+.group + .group { --base: 6; }
+.article { --base: 4; }
+.trail { --base: 6; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(2) { --i: 1; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(3) { --i: 2; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(4) { --i: 3; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(5) { --i: 4; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(6) { --i: 5; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(7) { --i: 6; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(8) { --i: 7; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(9) { --i: 8; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(10) { --i: 9; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(11) { --i: 10; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(12) { --i: 11; }
+:is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(n+13) { --i: 12; }
+
+/* 2. Chapter number: an odometer rolls a full turn and stops on the digit. */
+.chapter-mark { line-height: 1.2; }
+.odo { display: inline-flex; }
+.odo__digit { display: inline-block; height: 1.2em; overflow: hidden; vertical-align: top; }
+.odo__strip { display: flex; flex-direction: column; transform: translateY(calc((var(--d) + 10) * -1.2em)); animation: odo-roll 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 140ms + 150ms); }
+.odo__strip > span { height: 1.2em; }
+@keyframes odo-roll { from { transform: translateY(0); } }
+
+/* 4. Nav: an accent bar glides under the current link. */
+.site-header__nav nav { position: relative; }
+.nav-bar {
+  position: absolute; left: 0; bottom: 4px; height: 2px; border-radius: 2px;
+  background: var(--accent);
+  transition: transform 0.4s cubic-bezier(0.3, 0.9, 0.3, 1), width 0.4s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.25s ease;
+}
+.nav-bar.is-off { opacity: 0; }
+
+/* 5. Path types itself in after "a." on every page change. */
+.crumb { clip-path: inset(0 100% 0 0); animation: type-in calc(var(--chars, 6) * 38ms) steps(var(--chars, 6), end) 0.1s forwards; }
+@keyframes type-in { to { clip-path: inset(0 0 0 0); } }
+
+/* 10. "Incubyte" rolls in like a slot machine reel. */
+.slot { display: inline-block; height: 1.75em; overflow: hidden; vertical-align: top; }
+.slot__reel { display: flex; flex-direction: column; transform: translateY(-5.25em); animation: slot-roll 1.6s cubic-bezier(0.3, 1.25, 0.4, 1) 1s both; }
+.slot__reel > span { height: 1.75em; line-height: 1.75em; }
+@keyframes slot-roll { from { transform: translateY(0); } }
+
+/* 12. A live status light next to "last pipeline run". */
+.colophon { position: relative; display: inline-flex; align-items: center; gap: 0 4px; cursor: pointer; }
+.status-dot { position: relative; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: #22c55e; }
+.status-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22c55e; animation: status-ping 2.2s ease-out infinite; }
+@keyframes status-ping { 0% { transform: scale(1); opacity: 0.7; } 70%, 100% { transform: scale(3); opacity: 0; } }
+
+/* 16. Clicking the note prints a log line that floats up and fades. */
+.colophon__logs { position: absolute; left: 0; bottom: 100%; pointer-events: none; display: flex; flex-direction: column; align-items: flex-start; }
+.log-line { white-space: nowrap; color: var(--accent); animation: log-float 2.6s ease forwards; }
+@keyframes log-float {
+  0% { opacity: 0; transform: translateY(6px); }
+  12%, 70% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* 32. A knight hops an L over "lichess". */
+.lichess-link { position: relative; }
+.lichess-link::before {
+  content: "♞"; position: absolute; left: 50%; bottom: 100%; margin-left: -0.4em;
+  font-size: 15px; line-height: 1; color: var(--accent); opacity: 0; pointer-events: none;
+}
+.lichess-link:hover::before { animation: knight-hop 1s ease-in-out forwards; }
+@keyframes knight-hop {
+  0%   { opacity: 0; transform: translate(-10px, 4px); }
+  15%  { opacity: 1; transform: translate(-10px, 0); }
+  35%  { transform: translate(-10px, -14px); }
+  45%  { transform: translate(-10px, -12px); }
+  70%  { transform: translate(2px, -18px); }
+  85%  { transform: translate(2px, -12px); opacity: 1; }
+  100% { opacity: 1; transform: translate(2px, -12px); }
+}
+
+/* 33. "résumé" drops a few pixels on click, then pops back. */
+.resume-link { display: inline-block; }
+.resume-link.is-dropping { animation: file-drop 0.7s cubic-bezier(0.5, 0, 0.5, 1); }
+@keyframes file-drop {
+  0% { transform: none; opacity: 1; }
+  45% { transform: translateY(10px); opacity: 0; }
+  55% { transform: translateY(-8px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* 14. A small DAG opens and draws itself beside a project's topic. */
+.dag { display: inline-block; width: 0; height: 10px; margin-right: 0; vertical-align: -1px; overflow: visible; transition: width 0.25s ease, margin 0.25s ease; }
+.dag path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.35s ease; }
+.dag circle { fill: currentColor; transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+a.leader:hover .dag { width: 22px; margin-right: 6px; }
+a.leader:hover .dag circle { transform: scale(1); }
+a.leader:hover .dag circle:nth-of-type(1) { transition-delay: 0.1s; }
+a.leader:hover .dag circle:nth-of-type(2),
+a.leader:hover .dag circle:nth-of-type(3) { transition-delay: 0.3s; }
+a.leader:hover .dag circle:nth-of-type(4) { transition-delay: 0.5s; }
+a.leader:hover .dag path { stroke-dashoffset: 0; }
+a.leader:hover .dag path:nth-of-type(1), a.leader:hover .dag path:nth-of-type(2) { transition-delay: 0.15s; }
+a.leader:hover .dag path:nth-of-type(3), a.leader:hover .dag path:nth-of-type(4) { transition-delay: 0.35s; }
+
+/* 17. Linked rows: the title nudges right and an arrow fades in. */
+.leader__title { transition: color 0.15s ease, transform 0.25s ease, text-shadow 0.3s ease; }
+a.leader:hover .leader__title { transform: translateX(4px); }
+a.leader .leader__text::after { content: "→"; display: inline-block; margin-left: 6px; opacity: 0; transform: translateX(-6px); transition: opacity 0.2s ease, transform 0.25s ease; }
+a.leader--ext .leader__text::after { content: "↗"; }
+a.leader:hover .leader__text::after { opacity: 1; transform: none; }
+
+/* 18. Books: the title tilts out like a book pulled from the shelf. */
+.chapter--books .leader__title { transform-origin: 0 100%; }
+.chapter--books .leader:hover .leader__title { transform: rotate(-2deg) translateY(-2px); text-shadow: 0 6px 10px rgba(0, 0, 0, 0.18); }
+
+/* 19. Books: the author line flips over to show year and genre. */
+.flip { perspective: 400px; }
+.flip__inner { display: grid; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1); }
+.flip__face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.flip__face--back { transform: rotateX(180deg); color: var(--accent); }
+.leader:hover .flip__inner { transform: rotateX(180deg); }
+
+/* 23. A large drop cap opens each post. */
+.dropcap {
+  float: left; font-family: var(--book); font-size: 3.6em; line-height: 0.82; margin: 0.08em 0.1em 0 0;
+  color: var(--accent);
+  animation: dropcap-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+}
+@keyframes dropcap-in { from { opacity: 0; transform: translateY(-10px) scale(0.7); } }
+
+/* 25. Code blocks: copy button that turns into a drawn tick. */
+.codeblock { position: relative; }
+.copy-btn {
+  position: absolute; top: 8px; right: 8px; height: 24px; min-width: 44px; padding: 0 8px;
+  display: inline-grid; place-items: center;
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; cursor: pointer;
+  opacity: 0; transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.codeblock:hover .copy-btn, .copy-btn:focus-visible, .copy-btn.is-copied { opacity: 1; }
+.copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+.copy-btn > * { grid-area: 1 / 1; }
+.copy-btn__tick { width: 14px; height: 14px; opacity: 0; }
+.copy-btn__tick path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.copy-btn.is-copied { border-color: var(--accent); }
+.copy-btn.is-copied .copy-btn__label { opacity: 0; }
+.copy-btn.is-copied .copy-btn__tick { opacity: 1; }
+.copy-btn.is-copied .copy-btn__tick path { animation: tick-draw 0.35s ease-out forwards; }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+@media (hover: none) { .copy-btn { opacity: 1; } }
+
+/* 27. "∎ fin." fades in at the end of a post. */
+.fin { margin-top: 24px; text-align: center; font-family: var(--mono); font-size: 13px; color: var(--muted); opacity: 0; transform: translateY(6px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fin span { color: var(--accent); }
+.fin.is-in { opacity: 1; transform: none; }
+
+/* 28. Theme switch spreads from the toggle in a circle (see use-theme.js). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-switching, .theme-switching * { transition: none !important; }
+
+/* 29. Toggle icon morphs: sun (light) ↔ moon (dark). */
+.theme-icon__core, .theme-icon__cut, .theme-icon__rays { transform-box: view-box; transform-origin: 12px 12px; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease; }
+.theme-icon__core { transform: scale(0.55); }
+.theme-icon__cut { transform: translate(10px, -10px); }
+.theme-icon__rays { opacity: 1; transform: rotate(0); }
+[data-theme="dark"] .theme-icon__core { transform: scale(1); }
+[data-theme="dark"] .theme-icon__cut { transform: none; }
+[data-theme="dark"] .theme-icon__rays { opacity: 0; transform: rotate(-45deg) scale(0.6); }
+.theme-toggle:hover .theme-icon { transform: rotate(-20deg); }
+.theme-icon { transition: transform 0.3s ease; }
+
+/* 31. Konami code: terminal mode. */
+[data-mode="terminal"] {
+  --bg: #070b07; --ink: #39ff7a; --muted: #22b455; --rule: #12361f; --accent: #b6ff3b; --code-bg: #0c160f;
+  --serif: var(--mono); --sans: var(--mono); --book: var(--mono);
+  color-scheme: dark;
+}
+[data-mode="terminal"] body { text-shadow: 0 0 6px rgba(57, 255, 122, 0.35); }
+[data-mode="terminal"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+}
+[data-mode="terminal"] img { filter: grayscale(1) sepia(1) hue-rotate(65deg) saturate(3) brightness(0.8) !important; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 45; transform: translateX(-50%);
+  padding: 8px 14px; border: 1px solid var(--accent); border-radius: 4px; background: var(--bg);
+  font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap;
+  animation: toast 2.6s ease forwards;
+}
+@keyframes toast { 0% { opacity: 0; transform: translate(-50%, 8px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+
+/* 34. 404: the pipe breaks and keeps dripping. */
+.not-found { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 40px 0; }
+.not-found h1 { font-size: 56px; line-height: 1.05; }
+.not-found__links { display: flex; gap: 24px; flex-wrap: wrap; }
+.broken-pipe { width: min(320px, 100%); height: auto; overflow: visible; }
+.broken-pipe__line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tick-draw 0.9s ease forwards; }
+.broken-pipe__line--right { animation-delay: 0.2s; }
+.broken-pipe__drop { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: 50% 0; animation: pipe-drip 1.8s cubic-bezier(0.5, 0, 0.75, 0) 1s infinite; }
+@keyframes pipe-drip {
+  0% { opacity: 0; transform: translateY(-4px) scale(0.3); }
+  25% { opacity: 1; transform: translateY(0) scale(1); }
+  90% { opacity: 1; transform: translateY(28px) scale(1); }
+  100% { opacity: 0; transform: translateY(32px) scale(1.2, 0.4); }
+}
+@media (max-width: 640px) { .not-found h1 { font-size: 40px; } }
+
+/* Everything above is decoration: drop it for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  .status-dot::after, .broken-pipe__drop { animation: none !important; }
+}
+
+/* ----- Subtle touches ----- */
+
+/* Post links: a faint resting underline; on hover a solid one draws left to right. */
+.article a:not(.mono-link) {
+  text-decoration: none;
+  padding-bottom: 2px;
+  background-image:
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(color-mix(in srgb, var(--accent) 40%, transparent), color-mix(in srgb, var(--accent) 40%, transparent));
+  background-size: 0% 1.5px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.35s cubic-bezier(0.3, 0.8, 0.3, 1), color 0.15s ease;
+}
+.article a:not(.mono-link):hover { background-size: 100% 1.5px, 100% 1px; }
+
+/* Selected text in posts: a soft accent wash instead of the browser blue. */
+.article ::selection,
+.article-head ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); color: inherit; }
+
+/* Previous / next: the arrow nudges toward where it leads. */
+.nudge { display: inline-block; transition: transform 0.25s ease; }
+a.leader:hover .nudge--left { transform: translateX(-3px); }
+a.leader:hover .nudge--right { transform: translateX(3px); }
+
+/* Back to top on long posts. */
+.to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 20;
+  padding: 6px 10px; border: 1px solid var(--rule); border-radius: 4px;
+  background: var(--bg); color: var(--muted);
+  font-family: var(--mono); font-size: 11px; cursor: pointer;
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 640px) { .to-top { right: 16px; bottom: 16px; } }
+
+/* résumé: a small ↓ bobs once beside it on hover. */
+.resume-link { position: relative; }
+.resume-link::after {
+  content: "↓"; position: absolute; left: 100%; top: 0; margin-left: 3px;
+  color: var(--accent); opacity: 0; pointer-events: none;
+}
+.resume-link:hover::after { animation: arrow-bob 0.7s ease forwards; }
+@keyframes arrow-bob {
+  0% { opacity: 0; transform: translateY(-4px); }
+  40% { opacity: 1; transform: translateY(2px); }
+  70% { transform: translateY(-1px); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* mail: press and hold to copy the address; an underline fills while holding. */
+.mail-link { position: relative; -webkit-touch-callout: none; }
+.mail-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+}
+.mail-link.is-holding::after { transform: scaleX(1); transition: transform 0.6s linear; }
+.mail-link.is-copied { color: var(--accent); }
