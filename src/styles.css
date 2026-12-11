@@ -96,7 +96,7 @@ p { margin: 0; }
   padding: 28px 0;
 }
 
-.site-header__brand { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.site-header__brand { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
 .wordmark { font-family: var(--serif); font-size: 24px; font-weight: 500; }
 
