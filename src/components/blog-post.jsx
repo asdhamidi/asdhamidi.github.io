@@ -65,9 +65,9 @@ export default function BlogPost() {
       </article>
 
       <nav className="trail" aria-label="More posts">
-        {older && <Leader to={`/blog/${older.slug}`} title={`Previous — ${older.title}`} aside="←" />}
-        {newer && <Leader to={`/blog/${newer.slug}`} title={`Next — ${newer.title}`} aside="→" />}
-        <Leader to="/blog" title="All posts" aside="→" />
+        {older && <Leader to={`/blog/${older.slug}`} title={older.title} aside="← previous" />}
+        {newer && <Leader to={`/blog/${newer.slug}`} title={newer.title} aside="next →" />}
+        <Leader to="/blog" title="All posts" aside="blog" />
       </nav>
     </>
   );

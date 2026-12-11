@@ -10,7 +10,7 @@ export default function Blog() {
     <Chapter name="blog" intro="Notes on pipelines, Spark and architecture.">
       {posts.length === 0 && <p className="muted">No posts yet.</p>}
       {posts.map((post) => (
-        <Leader key={post.slug} to={`/blog/${post.slug}`} title={post.title} aside={formatMonth(post.date, "short")} />
+        <Leader key={post.slug} to={`/blog/${post.slug}`} title={post.title} note={post.description} aside={formatMonth(post.date, "short")} />
       ))}
     </Chapter>
   );

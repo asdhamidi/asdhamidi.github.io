@@ -150,14 +150,22 @@ p { margin: 0; }
 .site-footer__links { display: flex; gap: 20px; flex-wrap: wrap; }
 .site-footer__links a:hover { color: var(--accent); }
 
-/* ---------- Dotted leaders ---------- */
+/* ---------- List rows: small label above the title ---------- */
 .leader {
   display: flex;
-  align-items: flex-end;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   padding: 14px 0;
 }
 .leader--sm { padding: 10px 0; }
+
+.leader__aside {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
 
 .leader__title {
   font-family: var(--serif);
@@ -168,26 +176,17 @@ p { margin: 0; }
 .leader--sm .leader__title { font-size: 19px; }
 .chapter--books .leader__title { font-family: var(--book); }
 
-.leader__dots {
-  flex: 1 1 40px;
-  min-width: 24px;
-  margin-bottom: 7px;
-  border-bottom: 1px dotted var(--muted);
-  opacity: 0.6;
-}
+.leader__note { font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 60ch; }
 
-.leader__aside {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-  white-space: nowrap;
-  padding-bottom: 3px;
-  transition: color 0.15s ease, transform 0.15s ease;
-}
+/* Two columns of rows (Books); one column on phones. */
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+
+.group { display: flex; flex-direction: column; }
+.group + .group { margin-top: 48px; }
+.group .label { margin: 0 0 4px; }
 
 a.leader:hover .leader__title,
 a.leader:hover .leader__aside { color: var(--accent); }
-a.leader:hover .leader__aside { transform: translateX(3px); }
 
 /* ---------- Home ---------- */
 .intro { display: flex; flex-direction: column; gap: 20px; max-width: 720px; }
@@ -322,12 +321,11 @@ a.leader:hover .leader__aside { transform: translateX(3px); }
   .article-head h1 { font-size: 42px; }
   .leader__title { font-size: 19px; }
   .article { font-size: 17px; }
+  .two-col { grid-template-columns: 1fr; }
 }
 
-/* Narrow phones: let the leader's right-hand note wrap instead of pushing the page wide. */
+/* Narrow phones */
 @media (max-width: 420px) {
-  .leader__aside { white-space: normal; text-align: right; max-width: 42%; line-height: 1.4; }
-  .leader__dots { min-width: 16px; }
   .intro h1 { font-size: 40px; }
   .intro__pic { width: 68px; height: 68px; }
   .site-header__nav nav { gap: 14px; }
