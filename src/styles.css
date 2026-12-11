@@ -96,10 +96,44 @@ p { margin: 0; }
 
 .site-header__brand { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
-.wordmark { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+.wordmark { font-family: var(--serif); font-size: 24px; font-weight: 500; display: inline-flex; align-items: baseline; }
+
+/* Hover: the dot gives a small pulse. Off the home page the wordmark is
+   folded to "a." and "sad" slides out on hover, reading "asad." again. */
+.wordmark__dot { display: inline-block; transform-origin: 50% 85%; }
+.wordmark:hover .wordmark__dot,
+.wordmark:focus-visible .wordmark__dot { animation: dot-pulse 0.36s ease-out; }
+@keyframes dot-pulse {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.6); }
+  75%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+.wordmark__rest { display: inline-block; white-space: nowrap; }
+.site-header--inner .wordmark__rest {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 0.3s ease, opacity 0.2s ease;
+}
+.site-header--inner .wordmark:hover .wordmark__rest,
+.site-header--inner .wordmark:focus-visible .wordmark__rest { max-width: 3ch; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .wordmark__dot { animation: none !important; }
+  .site-header--inner .wordmark__rest { transition: none; }
+}
 
 .crumb { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
 .crumb__sep { margin: 0 6px; }
+/* Off the home page "a." and the path read as one path: a./blog/post */
+.site-header--inner .site-header__brand { gap: 0; align-items: baseline; }
+/* Inner pages: "a." and the path as one small mono line, a./blog/post */
+.site-header--inner .wordmark,
+.site-header--inner .crumb { font-family: var(--mono); font-size: 14px; font-weight: 400; }
+.site-header--inner .crumb__sep { margin: 0 3px; }
+/* Lowercase "a" has no ascender, so it reads smaller than "/blog" at the
+   same size: give it a touch more size and weight to look equal. */
+.site-header--inner .wordmark { font-size: 16px; font-weight: 600; }
 .crumb a { color: var(--muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color 0.15s, text-decoration-color 0.15s; }
 .crumb a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
@@ -139,6 +173,7 @@ p { margin: 0; }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 16px;
+  margin-top: 80px;
   padding-top: 20px;
   border-top: 1px solid var(--rule);
   font-size: 13px;
@@ -181,10 +216,19 @@ p { margin: 0; }
 
 .group { display: flex; flex-direction: column; }
 .group + .group { margin-top: 48px; }
-.group .label { margin: 0 0 4px; }
+/* Group headings (experience, projects): accent, with a rule under them. */
+.group .label {
+  margin: 0 0 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
 
 a.leader:hover .leader__title,
-a.leader:hover .leader__aside { color: var(--accent); }
+a.leader:hover .leader__aside,
+.chapter--books .leader:hover .leader__title { color: var(--accent); }
 
 /* ---------- Home ---------- */
 .intro { display: flex; flex-direction: column; gap: 20px; max-width: 720px; }
@@ -199,13 +243,8 @@ a.leader:hover .leader__aside { color: var(--accent); }
   filter: grayscale(0.15);
 }
 .intro__body { color: var(--muted); max-width: 620px; }
-.intro__line {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 26px;
-  line-height: 1.35;
-  color: var(--muted);
-}
+/* The tagline reads as the first line of the paragraphs under it. */
+.intro__line { font-size: 20px; line-height: 1.6; color: var(--muted); max-width: 620px; }
 
 
 /* ---------- Chapters ---------- */
@@ -228,7 +267,9 @@ a.leader:hover .leader__aside { color: var(--accent); }
 }
 
 /* ---------- Articles (posts, and project pages when enabled) ---------- */
-.article-head { display: flex; flex-direction: column; gap: 18px; max-width: 720px; }
+.article-head { display: flex; flex-direction: column; gap: 18px; max-width: var(--measure); }
+/* A post sits in one centred reading column: title, body and trail share its edges. */
+.article-head, .article, .trail { width: 100%; margin-inline: auto; }
 .article-head h1 { font-size: 60px; line-height: 1.03; letter-spacing: -0.01em; }
 .article-head__sub {
   font-family: var(--serif);
@@ -307,28 +348,31 @@ a.leader:hover .leader__aside { color: var(--accent); }
   .site-header { padding: 20px 0 12px; }
   .chapter { gap: 24px; }
   /* Links first, the "last pipeline run" line underneath. */
-  .site-footer { flex-direction: column-reverse; align-items: flex-start; }
-  /* Phones: "asad." + path and the theme button on the first row,
-     the links spread evenly across the second row. */
+  .site-footer { margin-top: 56px; flex-direction: column-reverse; align-items: center; text-align: center; }
+  .site-footer__links { justify-content: center; }
+  /* Phones: "asad." (or "a. / path") centred on the first row with the
+     theme button at the right; equal side columns keep it truly centred.
+     The links spread evenly across the second row. */
   .site-header {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "brand toggle" "nav nav";
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    grid-template-areas: ". brand toggle" "nav nav nav";
     align-items: center;
-    gap: 6px 12px;
+    gap: 2px 12px;
   }
-  .site-header__brand { grid-area: brand; flex-wrap: nowrap; gap: 10px; min-width: 0; }
+  .site-header__brand { grid-area: brand; justify-self: center; max-width: 100%; flex-wrap: nowrap; gap: 10px; min-width: 0; }
   .site-header__nav { display: contents; }
-  .site-header__nav nav { grid-area: nav; justify-content: space-between; flex-wrap: nowrap; gap: 12px; max-width: 290px; }
-  .theme-toggle { grid-area: toggle; }
+  .site-header__nav nav { grid-area: nav; justify-content: space-between; flex-wrap: nowrap; gap: 12px; }
+  /* Keep the 44px tap target without letting it heighten the first row. */
+  .theme-toggle { grid-area: toggle; justify-self: end; margin: -10px -12px -10px 0; }
   .crumb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* Off the home page, the wordmark and path step down a size. */
-  .site-header--inner .wordmark { font-size: 20px; }
-  .site-header--inner .crumb { font-size: 11px; }
+  .site-header--inner .crumb { font-size: 13px; }
+  .site-header--inner .wordmark { font-size: 15px; }
   .intro h1 { font-size: 46px; }
   .intro__head { gap: 18px; }
   .intro__pic { width: 80px; height: 80px; }
-  .intro__line { font-size: 21px; }
+  .intro__line { font-size: 18px; }
   .chapter__head h1,
   .article-head h1 { font-size: 42px; }
   .leader__title { font-size: 19px; }

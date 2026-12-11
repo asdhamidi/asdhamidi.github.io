@@ -13,8 +13,9 @@ export function Header({ theme, toggleTheme }) {
   return (
     <header className={`site-header${parts.length ? " site-header--inner" : ""}`}>
       <div className="site-header__brand">
-        <Link to="/" className="wordmark">
-          asad<span className="accent">.</span>
+        <Link to="/" className="wordmark" aria-label="asad. home">
+          a<span className="wordmark__rest">sad</span>
+          <span className="wordmark__dot accent">.</span>
         </Link>
         {parts.length > 0 && (
           <nav className="crumb" aria-label="Breadcrumb">
@@ -59,7 +60,7 @@ const lastRun = new Date(__BUILD_DATE__).toLocaleDateString("en-US", { month: "s
 export function Footer() {
   return (
     <footer className="site-footer">
-      <span className="colophon">asad. · last pipeline run: {lastRun}</span>
+      <span className="colophon">last pipeline run: {lastRun}</span>
       <span className="site-footer__links">
         <a href={links.mail}>mail</a>
         <a href={links.github}>github</a>
