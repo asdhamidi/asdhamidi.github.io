@@ -97,7 +97,7 @@ export function ChapterMark({ name, label }) {
   return (
     <div className="chapter-mark">
       <Icon name={name} />
-      <span>{label ?? `Chapter ${c.number}`}</span>
+      <span>{label ?? `chapter ${c.number}`}</span>
     </div>
   );
 }

@@ -10,11 +10,11 @@ export default function Home() {
         <div className="intro__head">
           <img src={asadPic} alt="Asad" className="intro__pic" />
           <h1>
-            Hey,
-            <br />I am Asad<span className="accent">.</span>
+            hey,
+            <br />i am Asad<span className="accent">.</span>
           </h1>
         </div>
-        <p className="intro__line">A data engineer by profession and a lit major by pretension.</p>
+        <p className="intro__line">a data engineer by profession and a lit major by pretension.</p>
         <div className="prose intro__body">
           <p>
             In data engineering, we're essentially plumbers, so you'll usually find me laying down pipelines

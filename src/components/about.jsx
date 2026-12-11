@@ -6,7 +6,7 @@ export default function About() {
   useTitle("about");
 
   return (
-    <Chapter name="about" title="About me">
+    <Chapter name="about" title="about me">
       <div className="prose">
         <p>I never quite mastered the art of talking about myself, but here's an attempt.</p>
         <p>
