@@ -71,3 +71,28 @@ export function getPostBySlug(slug) {
     content,
   };
 }
+
+
+// "2026-10-03" -> "October 2026" (or "Oct 2026" with style "short").
+export function formatMonth(dateStr, style = "long") {
+  if (!dateStr) return "";
+  const [year, month, day] = dateStr.split("-").map(Number);
+  return new Date(year, month - 1, day || 1).toLocaleString("en-GB", { month: style, year: "numeric" });
+}
+
+export function readingMinutes(markdown) {
+  const words = markdown.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}
+
+// Posts open with "# Title"; the page header already shows it.
+export function stripLeadingTitle(markdown) {
+  return markdown.replace(/^\s*#\s+[^\n]*\n/, "");
+}
+
+// Newer and older neighbours of a post, for the reading trail at the end.
+export function getAdjacentPosts(slug) {
+  const posts = getAllPosts();
+  const i = posts.findIndex((p) => p.slug === slug);
+  return { newer: i > 0 ? posts[i - 1] : null, older: i >= 0 && i < posts.length - 1 ? posts[i + 1] : null };
+}

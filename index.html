@@ -6,9 +6,19 @@
     <link rel="icon" type="image/x-icon" href="/favicon.svg" />
     <meta property="og:image" content="/favicon.svg" />
     <meta name="description" content="asad's website" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Alegreya:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
     <title>asad.</title>
     <script>
+      // Apply the saved theme (or the OS preference) before first paint.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
       // Restore path after GitHub Pages 404 redirect
       (function () {
         var path = sessionStorage.getItem('redirectPath');
