@@ -267,7 +267,9 @@ a.leader:hover .leader__aside,
 }
 
 /* ---------- Articles (posts, and project pages when enabled) ---------- */
-.article-head { display: flex; flex-direction: column; gap: 18px; max-width: 720px; }
+.article-head { display: flex; flex-direction: column; gap: 18px; max-width: var(--measure); }
+/* A post sits in one centred reading column: title, body and trail share its edges. */
+.article-head, .article, .trail { width: 100%; margin-inline: auto; }
 .article-head h1 { font-size: 60px; line-height: 1.03; letter-spacing: -0.01em; }
 .article-head__sub {
   font-family: var(--serif);
