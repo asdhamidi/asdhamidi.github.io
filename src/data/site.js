@@ -74,18 +74,43 @@ export const projects = [
   },
 ];
 
+// Antilibrary: books owned and not yet read. year is left out where unsure.
+// While it is empty, the Books page shows one plain shelf.
+export const antilibrary = [
+  { title: "The Brothers Karamazov", author: "Fyodor Dostoevsky", year: 1880, genre: "novel" },
+  { title: "Kafka on the Shore", author: "Haruki Murakami", year: 2002, genre: "novel" },
+  { title: "Haroun and the Sea of Stories", author: "Salman Rushdie", year: 1990, genre: "novel" },
+  { title: "Letters to Milena", author: "Franz Kafka", year: 1952, genre: "letters" },
+  { title: "A Man Called Ove", author: "Fredrik Backman", year: 2012, genre: "novel" },
+  { title: "Sea of Poppies", author: "Amitav Ghosh", year: 2008, genre: "novel" },
+  { title: "On Earth We’re Briefly Gorgeous", author: "Ocean Vuong", year: 2019, genre: "novel" },
+  { title: "Notes from Underground", author: "Fyodor Dostoevsky", year: 1864, genre: "novella" },
+  { title: "The Prophet", author: "Kahlil Gibran", year: 1923, genre: "poetry" },
+  { title: "Deewar Mein Ek Khidki Rehti Thi", author: "Vinod Kumar Shukla", year: 1997, genre: "novel" },
+  { title: "Ve Din", author: "Nirmal Verma", year: 1964, genre: "novel" },
+  { title: "Duniya Jise Kehte Hain", author: "Nida Fazli", genre: "poetry" },
+  { title: "Usne Kaha Tha", author: "Chandradhar Sharma Guleri", year: 1915, genre: "story" },
+  { title: "Saaye Mein Dhoop", author: "Dushyant Kumar", year: 1975, genre: "poetry" },
+  { title: "Maansarovar", author: "Premchand", year: 1936, genre: "stories" },
+  { title: "Musafir", author: "Bashir Badr", genre: "poetry" },
+  { title: "The Argumentative Indian", author: "Amartya Sen", year: 2005, genre: "essays" },
+  { title: "An Outline of Philosophy", author: "Bertrand Russell", year: 1927, genre: "philosophy" },
+  { title: "The White Tiger", author: "Aravind Adiga", year: 2008, genre: "novel" },
+  { title: "All the Light We Cannot See", author: "Anthony Doerr", year: 2014, genre: "novel" },
+];
+
 export const books = [
   { title: "The Gene", author: "Siddhartha Mukherjee", year: 2016, genre: "science" },
   { title: "The God of Small Things", author: "Arundhati Roy", year: 1997, genre: "novel" },
   { title: "Norwegian Wood", author: "Haruki Murakami", year: 1987, genre: "novel" },
-  { title: "Midnight's Children", author: "Salman Rushdie", year: 1981, genre: "novel" },
+  { title: "Midnight’s Children", author: "Salman Rushdie", year: 1981, genre: "novel" },
   { title: "Crime and Punishment", author: "Fyodor Dostoevsky", year: 1866, genre: "novel" },
   { title: "Sapiens", author: "Yuval Noah Harari", year: 2011, genre: "history" },
   { title: "One Hundred Years of Solitude", author: "Gabriel García Márquez", year: 1967, genre: "novel" },
   { title: "Gandhi: The Years That Changed the World, 1914-1948", author: "Ramachandra Guha", year: 2018, genre: "biography" },
   { title: "The Emperor of All Maladies", author: "Siddhartha Mukherjee", year: 2010, genre: "science" },
   { title: "India After Gandhi", author: "Ramachandra Guha", year: 2007, genre: "history" },
-  { title: "The Hitchhiker's Guide to the Galaxy", author: "Douglas Adams", year: 1979, genre: "sci-fi" },
+  { title: "The Hitchhiker’s Guide to the Galaxy", author: "Douglas Adams", year: 1979, genre: "sci-fi" },
   { title: "The Small Town Sea", author: "Anees Salim", year: 2017, genre: "novel" },
   { title: "Masala Lab", author: "Krish Ashok", year: 2020, genre: "food science" },
   { title: "City of Djinns", author: "William Dalrymple", year: 1993, genre: "travel" },
@@ -97,4 +122,7 @@ export const books = [
   { title: "Gunahon Ka Devta", author: "Dharamvir Bharati", year: 1949, genre: "novel" },
   { title: "The Fault in Our Stars", author: "John Green", year: 2012, genre: "novel" },
   { title: "A Town Called Dehra", author: "Ruskin Bond", year: 2008, genre: "essays" },
+  { title: "If on a Winter’s Night a Traveller", author: "Italo Calvino", year: 1979, genre: "novel" },
+  { title: "Ishq Mein Shahar Hona", author: "Ravish Kumar", year: 2015, genre: "stories" },
+  { title: "Exit West", author: "Mohsin Hamid", year: 2017, genre: "novel" },
 ];

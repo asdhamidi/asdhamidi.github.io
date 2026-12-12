@@ -5,27 +5,6 @@ import { useEffect, useRef, useState } from "react";
 
 export const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-// A number that counts up from 0 the first time the site loads, then
-// stays put on later page changes.
-let countedUp = false;
-export function CountUp({ value }) {
-  const [n, setN] = useState(countedUp || reduceMotion() ? value : 0);
-  useEffect(() => {
-    if (countedUp || reduceMotion()) return;
-    let raf;
-    const start = performance.now() + 250;
-    const tick = (now) => {
-      const t = Math.min(1, Math.max(0, (now - start) / 700));
-      setN(Math.round(value * (1 - Math.pow(1 - t, 3))));
-      if (t < 1) raf = requestAnimationFrame(tick);
-      else countedUp = true;
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [value]);
-  return <span aria-label={value}>{n}</span>;
-}
-
 // A tiny DAG (four nodes, four edges) that draws itself when its row is hovered.
 export function DagIcon() {
   return (
@@ -151,4 +130,48 @@ export function rehypeDropCap() {
       { type: "text", value: text.value.slice(whole.length) }
     );
   };
+}
+
+// Typographic pass over post text: curly quotes and apostrophes, en dashes
+// for " -- ", and runs of capitals (JVM, API, DAG) set in small caps.
+// Code is left exactly as written.
+const SKIP = new Set(["code", "pre", "kbd", "samp", "script", "style"]);
+
+export function smarten(text) {
+  return text
+    .replace(/(^|[\s([{\u2014\u2013-])"/g, "$1\u201c")
+    .replace(/"/g, "\u201d")
+    .replace(/(^|[\s([{\u201c\u2014\u2013-])'/g, "$1\u2018")
+    .replace(/'/g, "\u2019")
+    .replace(/ -- /g, " \u2013 ")
+    .replace(/---/g, "\u2014");
+}
+
+const CAPS = /\b([A-Z]{3,}s?)\b/g;
+
+function splitCaps(value) {
+  const out = [];
+  let last = 0;
+  for (const m of value.matchAll(CAPS)) {
+    if (m.index > last) out.push({ type: "text", value: value.slice(last, m.index) });
+    out.push({ type: "element", tagName: "span", properties: { className: ["caps"] }, children: [{ type: "text", value: m[0] }] });
+    last = m.index + m[0].length;
+  }
+  if (last < value.length) out.push({ type: "text", value: value.slice(last) });
+  return out;
+}
+
+export function rehypeTypography() {
+  const walk = (node) => {
+    if (!node.children) return;
+    node.children = node.children.flatMap((child) => {
+      if (child.type === "element") {
+        if (!SKIP.has(child.tagName)) walk(child);
+        return [child];
+      }
+      if (child.type !== "text") return [child];
+      return splitCaps(smarten(child.value));
+    });
+  };
+  return (tree) => walk(tree);
 }

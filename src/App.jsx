@@ -9,6 +9,8 @@ import Blog from "./components/blog";
 import BlogPost from "./components/blog-post";
 import Books from "./components/books";
 import NotFound from "./components/not-found";
+import Colophon from "./components/colophon";
+import Chess from "./components/chess";
 import { useKonami } from "./components/fx";
 import { PROJECT_PAGES_ENABLED } from "./data/site";
 import useTheme from "./hooks/use-theme";
@@ -63,6 +65,8 @@ export default function App() {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/about" element={<About />} />
           <Route path="/resume" element={<Resume />} />
+          <Route path="/colophon" element={<Colophon />} />
+          <Route path="/chess" element={<Chess />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

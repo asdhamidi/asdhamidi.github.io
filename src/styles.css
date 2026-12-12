@@ -1,5 +1,7 @@
 /* ---------- Tokens ---------- */
 :root {
+  /* Every page title (home, chapters, posts, 404) shares one size. */
+  --title-size: 56px;
   --bg: #ffffff;
   --ink: #000000;
   --muted: #6b6b6b;
@@ -96,24 +98,32 @@ p { margin: 0; }
   flex-wrap: wrap;
   gap: 16px 24px;
   padding: 28px 0;
+  /* Stays at the top while the page scrolls. The shadow and clip paint the
+     page colour out to the window edges, so text never shows beside it. */
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax -1px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
 }
+/* Once content slides under it, a hairline separates the two. */
+.site-header.is-stuck { border-bottom-color: var(--rule); }
+/* In-page jumps (footnotes, #headings) land below the header, not under it. */
+html { scroll-padding-top: 100px; }
+@media (max-width: 640px) { html { scroll-padding-top: 120px; } }
 
 .site-header__brand { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
 /* Same mono face as the inner-page "a./path", so "asad." and "a." match. */
 .wordmark { font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; display: inline-flex; align-items: baseline; }
 
-/* Hover: the dot gives a small pulse. Off the home page the wordmark is
-   folded to "a." and "sad" slides out on hover, reading "asad." again. */
-.wordmark__dot { display: inline-block; transform-origin: 50% 85%; }
-.wordmark:hover .wordmark__dot,
-.wordmark:focus-visible .wordmark__dot { animation: dot-pulse 0.36s ease-out; }
-@keyframes dot-pulse {
-  0%   { transform: scale(1); }
-  45%  { transform: scale(1.6); }
-  75%  { transform: scale(0.9); }
-  100% { transform: scale(1); }
-}
+/* Hover: the "." turns to "!", like the greeting. Off the home page the
+   wordmark is folded to "a." and "sad" slides out on hover, reading "asad!". */
+.wordmark:is(:hover, :focus-visible) .bang__dot { opacity: 0; transform: scale(0.3); }
+.wordmark:is(:hover, :focus-visible) .bang__mark { opacity: 1; transform: none; }
 .wordmark__rest { display: inline-block; white-space: nowrap; }
 .site-header--inner .wordmark__rest {
   max-width: 0;
@@ -124,7 +134,6 @@ p { margin: 0; }
 .site-header--inner .wordmark:hover .wordmark__rest,
 .site-header--inner .wordmark:focus-visible .wordmark__rest { max-width: 3ch; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .wordmark__dot { animation: none !important; }
   .site-header--inner .wordmark__rest { transition: none; }
 }
 
@@ -153,7 +162,6 @@ p { margin: 0; }
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 400;
-  font-variant-numeric: tabular-nums; /* counting up doesn't shift the nav */
   margin-left: 2px;
   color: var(--muted);
 }
@@ -190,6 +198,12 @@ p { margin: 0; }
 .colophon__time.is-iso { color: var(--accent); }
 .site-footer__links { display: flex; gap: 20px; flex-wrap: wrap; }
 .site-footer__links a:hover { color: var(--accent); }
+/* Footer link marks: a character or icon unfolds beside the word on hover. */
+.affix { display: inline-block; max-width: 0; opacity: 0; overflow: hidden; vertical-align: bottom; white-space: nowrap; transition: max-width 0.25s ease, opacity 0.2s ease; }
+.affix--icon { vertical-align: -1px; }
+.affix--icon svg { display: block; margin-left: 4px; }
+.affix-link:is(:hover, :focus-visible) .affix { max-width: 1.2em; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .affix { transition: none; } }
 
 /* ---------- List rows: small label above the title ---------- */
 .leader {
@@ -240,7 +254,7 @@ a.leader:hover .leader__aside,
 
 /* ---------- Home ---------- */
 .intro { display: flex; flex-direction: column; gap: 20px; max-width: 720px; }
-.intro h1 { font-size: 68px; line-height: 1; letter-spacing: -0.02em; }
+.intro h1 { font-size: var(--title-size); line-height: 1; letter-spacing: -0.01em; }
 .intro__head { display: flex; align-items: center; gap: 28px; }
 .intro__pic {
   width: 120px;
@@ -293,7 +307,7 @@ a.leader:hover .leader__aside,
   .bang > span { transition: none; }
 }
 
-.intro__body { color: var(--muted); max-width: 620px; }
+.intro__body { max-width: 620px; }
 /* The tagline reads as the first line of the paragraphs under it. */
 .intro__line { font-size: 20px; line-height: 1.6; color: var(--muted); max-width: 620px; }
 
@@ -302,7 +316,7 @@ a.leader:hover .leader__aside,
 .chapter { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; }
 
 .chapter__head { flex: 1 1 220px; max-width: 280px; display: flex; flex-direction: column; gap: 14px; }
-.chapter__head h1 { font-size: 56px; line-height: 1; }
+.chapter__head h1 { font-size: var(--title-size); line-height: 1; letter-spacing: -0.01em; }
 .chapter__intro { font-size: 16px; line-height: 1.65; color: var(--muted); }
 
 .chapter__body { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; }
@@ -321,7 +335,7 @@ a.leader:hover .leader__aside,
 .article-head { display: flex; flex-direction: column; gap: 18px; max-width: var(--measure); }
 /* A post sits in one centred reading column: title, body and trail share its edges. */
 .article-head, .article, .trail { width: 100%; margin-inline: auto; }
-.article-head h1 { font-size: 60px; line-height: 1.03; letter-spacing: -0.01em; }
+.article-head h1 { font-size: var(--title-size); line-height: 1.05; letter-spacing: -0.01em; }
 .article-head__sub {
   font-family: var(--serif);
   font-style: italic;
@@ -401,6 +415,7 @@ a.leader:hover .leader__aside,
   /* Links first, the "last pipeline run" line underneath. */
   .site-footer { margin-top: 56px; flex-direction: column-reverse; align-items: center; text-align: center; }
   .site-footer__links { justify-content: center; }
+  .footer-note { align-items: center; }
   /* Phones: "asad." (or "a. / path") centred on the first row with the
      theme button at the right; equal side columns keep it truly centred.
      The links spread evenly across the second row. */
@@ -420,12 +435,10 @@ a.leader:hover .leader__aside,
   /* Off the home page, the wordmark and path step down a size. */
   .site-header--inner .crumb { font-size: 13px; }
   .site-header--inner .wordmark { font-size: 17px; }
-  .intro h1 { font-size: 46px; }
+  :root { --title-size: 42px; }
   .intro__head { gap: 18px; }
   .intro__pic { width: 80px; height: 80px; }
   .intro__line { font-size: 18px; }
-  .chapter__head h1,
-  .article-head h1 { font-size: 42px; }
   .leader__title { font-size: 19px; }
   .article { font-size: 17px; }
   .two-col { grid-template-columns: 1fr; }
@@ -433,7 +446,7 @@ a.leader:hover .leader__aside,
 
 /* Narrow phones */
 @media (max-width: 420px) {
-  .intro h1 { font-size: 40px; }
+  :root { --title-size: 40px; }
   .intro__pic { width: 68px; height: 68px; }
 }
 
@@ -479,18 +492,15 @@ a.leader:hover .leader__aside,
 :is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(12) { --i: 11; }
 :is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(n+13) { --i: 12; }
 
-/* 4. Nav: an accent bar glides under the current link. */
-.site-header__nav nav { position: relative; }
-.nav-bar {
-  position: absolute; left: 0; bottom: 4px; height: 2px; border-radius: 2px;
-  background: var(--accent);
-  transition: transform 0.4s cubic-bezier(0.3, 0.9, 0.3, 1), width 0.4s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.25s ease;
-}
-.nav-bar.is-off { opacity: 0; }
-
-/* 5. Path slides out from behind "a." on every page change. */
-.crumb { animation: crumb-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-@keyframes crumb-in { from { opacity: 0; transform: translateX(-6px); } }
+/* 5. Only the path segment that is new on this page moves; the parts you
+   came through stay put (each segment keeps its key across pages). Its "/"
+   opens from tight to its usual gap while the text darkens from a faint
+   grey to its usual colour, both in the same 0.35s. */
+.crumb__part,
+.crumb__part a { animation: crumb-ink 0.35s ease-out backwards; }
+.crumb__part .crumb__sep { animation: crumb-gap 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes crumb-ink { from { color: var(--rule); } }
+@keyframes crumb-gap { from { margin-inline: 0; color: var(--rule); } }
 
 /* 10. "Incubyte" rolls in like a slot machine reel. */
 .slot { display: inline-block; height: 1.75em; overflow: hidden; vertical-align: top; }
@@ -644,8 +654,22 @@ a.leader:hover .leader__text::after { opacity: 1; transform: none; }
 
 /* 34. 404: the pipe breaks and keeps dripping. */
 .not-found { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 40px 0; }
-.not-found h1 { font-size: 56px; line-height: 1.05; }
+.not-found h1 { font-size: var(--title-size); line-height: 1.05; letter-spacing: -0.01em; }
 .not-found__links { display: flex; gap: 24px; flex-wrap: wrap; }
+.not-found__guess { font-family: var(--mono); font-size: 13px; }
+.not-found__guess a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.group__note { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+
+/* Books: library | antilibrary, side by side as tabs on the group rule. */
+.shelf-tabs { display: flex; gap: 28px; }
+.shelf-tab {
+  font: inherit; letter-spacing: inherit; color: var(--muted);
+  background: none; border: 0; padding: 0; cursor: pointer;
+  transition: color 0.15s ease;
+}
+.shelf-tab:hover, .shelf-tab[aria-selected="true"] { color: var(--accent); }
+.shelf-tab sup { font-size: 10px; margin-left: 2px; line-height: 0; }
+#shelf-panel { padding-top: 6px; }
 .broken-pipe { width: min(320px, 100%); height: auto; overflow: visible; }
 .broken-pipe__line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tick-draw 0.9s ease forwards; }
 .broken-pipe__line--right { animation-delay: 0.2s; }
@@ -656,7 +680,6 @@ a.leader:hover .leader__text::after { opacity: 1; transform: none; }
   90% { opacity: 1; transform: translateY(28px) scale(1); }
   100% { opacity: 0; transform: translateY(32px) scale(1.2, 0.4); }
 }
-@media (max-width: 640px) { .not-found h1 { font-size: 40px; } }
 
 /* Everything above is decoration: drop it for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
@@ -726,3 +749,110 @@ a.leader:hover .nudge--right { transform: translateX(3px); }
 }
 .mail-link.is-holding::after { transform: scaleX(1); transition: transform 0.6s linear; }
 .mail-link.is-copied { color: var(--accent); }
+
+/* ---------- Chapter lines ---------- */
+/* About: lingering on the line lets "pretending to be" give way to
+   "becoming". Both words share one slot, so nothing reflows: it is a
+   cross-fade in place. */
+.becoming__swap { display: inline-grid; white-space: nowrap; }
+.becoming__old, .becoming__new { grid-area: 1 / 1; transition: opacity 0.5s ease 0.1s; }
+.becoming__new { opacity: 0; }
+.chapter__intro:hover .becoming__old { opacity: 0; }
+.chapter__intro:hover .becoming__new { opacity: 1; }
+
+
+/* Books: years and counts in Alegreya's old-style figures. */
+.chapter--books .flip__face--back,
+.shelf-tab sup { font-family: var(--book); font-variant-numeric: oldstyle-nums; }
+.chapter--books .flip__face--back { font-size: 14px; line-height: 1; }
+.shelf-tab sup { font-size: 13px; }
+
+/* Posts: runs of capitals (JVM, API) in small caps. */
+.article .caps { font-variant-caps: all-small-caps; letter-spacing: 0.04em; }
+
+/* ---------- Footer note and colophon ---------- */
+.footer-note { display: flex; flex-direction: column; gap: 0; }
+.footer-note__more {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  font-family: var(--mono); font-size: 11px;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, margin 0.3s ease;
+}
+.footer-note__more > span { overflow: hidden; min-height: 0; }
+.footer-note__more a { color: var(--accent); }
+.footer-note:is(:hover, :focus-within) .footer-note__more { grid-template-rows: 1fr; opacity: 1; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .footer-note__more { transition: none; } }
+
+.swatch-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--rule); }
+.hints { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+
+/* ---------- Print ---------- */
+/* Posts print as plain reading copy: no chrome or motion, links spelled out. */
+@media print {
+  :root, [data-theme="dark"] { --bg: #fff; --ink: #000; --muted: #444; --rule: #ccc; --accent: #000; --code-bg: #f4f4f4; }
+  body { background: #fff; color: #000; }
+  .site-header, .site-footer, .reading-progress, .to-top, .copy-btn, .trail, .fin, .toast { display: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .page { padding: 0; }
+  .article a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #444; word-break: break-all; }
+  .article a { background: none !important; text-decoration: underline; }
+  .article pre, .article figure, .article img, .article table, .article blockquote { break-inside: avoid; }
+  .article h2, .article h3 { break-after: avoid; }
+  .article p { orphans: 3; widows: 3; }
+}
+
+/* ---------- About, chess, colophon extras ---------- */
+.based { margin-top: 28px; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+
+.chess-status, .chess-source { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.chess-source { margin-top: 40px; }
+.chess-source a { color: var(--accent); }
+.chess-retry { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; }
+.rating-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin: 8px 0 14px; }
+.rating-chart__head { display: flex; justify-content: space-between; align-items: baseline; margin: 0; }
+.rating-chart__name { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.rating-chart__now { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rating-chart__sub { margin: 0 0 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.rating-line { margin: 0; }
+.rating-line--empty { height: 96px; border-block: 1px dashed var(--rule); }
+.rating-line__plot { position: relative; height: 96px; }
+.rating-line__plot svg { display: block; width: 100%; height: 100%; overflow: visible; cursor: crosshair; touch-action: pan-y; }
+.rating-line__path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.rating-line__grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+.rating-line__cross { stroke: var(--muted); stroke-width: 1; }
+.rating-line__dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); pointer-events: none; }
+.rating-line__max, .rating-line__min { position: absolute; right: 0; font-family: var(--mono); font-size: 10px; color: var(--muted); background: var(--bg); padding-left: 4px; pointer-events: none; }
+.rating-line__max { top: 0; transform: translateY(-50%); }
+.rating-line__min { bottom: 0; transform: translateY(50%); }
+.rating-line__tip { position: absolute; top: -8px; transform: translateY(-100%); white-space: nowrap; font-family: var(--mono); font-size: 11px; line-height: 1.5; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px; pointer-events: none; z-index: 2; }
+.rating-line__tip[data-side="right"] { margin-left: 8px; }
+.rating-line__tip[data-side="left"] { transform: translate(-100%, -100%); margin-left: -8px; }
+.rating-line figcaption { margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+.windows { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.windows th, .windows td { text-align: right; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
+.windows thead th { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--muted); }
+.windows tbody th { text-align: left; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); }
+.windows td { width: 28%; }
+
+.opening { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.opening__move { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.opening__name { margin: 2px 0 4px; font-size: 20px; font-weight: 600; }
+.opening__line { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 60ch; }
+.record { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin: 10px 0 12px; gap: 2px; }
+.record__win { background: var(--accent); }
+.record__draw { background: var(--rule); }
+.record__loss { background: var(--muted); opacity: 0.45; }
+.record__text { font-size: 17px; line-height: 1.6; }
+
+.query-plan { font-family: var(--mono); font-size: 12px; line-height: 1.8; color: var(--ink); background: var(--code-bg); padding: 14px 16px; border-radius: 6px; overflow-x: auto; margin: 6px 0 8px; }
+
+.editions { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-top: 10px; }
+.edition { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.edition img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 6px; box-shadow: 0 0 0 1px var(--rule); filter: grayscale(1); opacity: 0.85; transition: filter 0.3s ease, opacity 0.3s ease; }
+.edition:hover img, .edition.is-current img { filter: none; opacity: 1; }
+.edition figcaption { display: flex; flex-direction: column; gap: 2px; }
+.edition__name { font-family: var(--book); font-size: 17px; }
+.edition__date { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.edition.is-current .edition__date { color: var(--accent); }
+.edition__note { font-size: 13px; color: var(--muted); }
