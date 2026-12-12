@@ -6,7 +6,7 @@ import { smarten } from "./fx";
 const USER = "UranKhatola";
 const ME = USER.toLowerCase();
 const PROFILE = `https://lichess.org/@/${USER}`;
-const GAMES = 200; // recent rated blitz and rapid games to read
+const GAMES = 100; // recent rated blitz and rapid games to read
 const DAY = 864e5;
 
 // Kept in the browser for three days, so most visits never ask lichess at
