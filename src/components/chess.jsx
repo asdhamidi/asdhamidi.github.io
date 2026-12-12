@@ -6,12 +6,14 @@ import { smarten } from "./fx";
 const USER = "UranKhatola";
 const ME = USER.toLowerCase();
 const PROFILE = `https://lichess.org/@/${USER}`;
-const GAMES = 100; // recent rated blitz and rapid games to read
+const SPEEDS = ["blitz", "rapid"];
+const AT_LEAST = 50; // games per speed, so each graph has enough to show
+const AT_MOST = 200; // cap on a busy three months
 const DAY = 864e5;
 
 // Kept in the browser for three days, so most visits never ask lichess at
 // all. A visit after that (or the first one) fetches afresh and saves it.
-const STORE = "chess:v1";
+const STORE = "chess:v2";
 const KEEP = 3 * DAY;
 
 function readSaved() {
@@ -62,9 +64,9 @@ function readGame(g) {
 }
 
 // Games arrive as one JSON object per line; read them as they stream in so
-// the page can count along instead of sitting blank for several seconds.
-async function streamGames(onProgress) {
-  const url = `https://lichess.org/api/games/user/${USER}?max=${GAMES}&rated=true&perfType=blitz,rapid&opening=true&moves=true`;
+// the page can count along instead of sitting blank.
+async function streamGames(query, onProgress) {
+  const url = `https://lichess.org/api/games/user/${USER}?rated=true&opening=true&moves=true&${query}`;
   const res = await fetch(url, { headers: { Accept: "application/x-ndjson" } });
   if (!res.ok || !res.body) throw new Error(`games ${res.status}`);
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -80,6 +82,29 @@ async function streamGames(onProgress) {
   }
   if (rest.trim()) games.push(readGame(JSON.parse(rest)));
   return games;
+}
+
+// One speed's games: all of the last three months, so the "lately" table is
+// complete, topped up to at least 50 when I've played less than that.
+async function speedGames(speed, onProgress) {
+  const since = Date.now() - 90 * DAY;
+  const recent = await streamGames(`perfType=${speed}&since=${since}&max=${AT_MOST}`, onProgress);
+  if (recent.length >= AT_LEAST) return recent;
+  return streamGames(`perfType=${speed}&max=${AT_LEAST}`, onProgress);
+}
+
+// Blitz and rapid side by side, newest first.
+async function fetchGames(onProgress) {
+  const read = {};
+  const lists = await Promise.all(
+    SPEEDS.map((speed) =>
+      speedGames(speed, (n) => {
+        read[speed] = n;
+        onProgress(Object.values(read).reduce((a, b) => a + b, 0));
+      }),
+    ),
+  );
+  return lists.flat().sort((a, b) => b.at - a.at);
 }
 
 const pct = (n, d) => (d ? Math.round((n / d) * 100) : 0);
@@ -103,7 +128,7 @@ export default function Chess() {
       })
       .then((profile) => {
         setState({ profile, read: 0 });
-        return streamGames((read) => setState((s) => ({ ...s, read }))).then((games) => {
+        return fetchGames((read) => setState((s) => ({ ...s, read }))).then((games) => {
           const data = { profile, games, at: Date.now() };
           save(data);
           setState(data);
@@ -139,14 +164,30 @@ export default function Chess() {
           <Openings games={games} />
           <Record profile={profile} />
           <Recent games={games} />
-          <p className="chess-source">
-            from <a href={PROFILE}>lichess.org/@/{USER}</a> · {games.length} games read{" "}
-            {new Date(state.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
-            , refreshed every three days
-          </p>
+          <Source games={games} at={state.at} />
         </>
       )}
     </Chapter>
+  );
+}
+
+// Where the numbers come from, kept small: how many games, the dates they
+// span, and when lichess was last asked.
+function Source({ games, at }) {
+  const day = (t, year = true) =>
+    new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(year && { year: "numeric" }) });
+  const first = games.at(-1).at;
+  const last = games[0].at;
+  const sameYear = new Date(first).getFullYear() === new Date(last).getFullYear();
+  return (
+    <p className="chess-source">
+      <span>
+        {games.length} games · {day(first, !sameYear)} – {day(last)}
+      </span>
+      <span>
+        via <a href={PROFILE}>lichess</a> · updated {day(at)}
+      </span>
+    </p>
   );
 }
 
