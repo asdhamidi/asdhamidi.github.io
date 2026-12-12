@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ChapterMark, Leader } from "./layout";
-import { CodeBlock, Fin, rehypeDropCap } from "./fx";
+import { CodeBlock, Fin, rehypeDropCap, rehypeTypography, smarten } from "./fx";
 import NotFound from "./not-found";
 import {
   getPostBySlug,
@@ -75,9 +75,9 @@ export default function BlogPost() {
     <>
       <ReadingProgress />
       <header className="article-head">
-        <ChapterMark name="blog" suffix={` · ${formatMonth(post.date)}`} />
-        <h1>{post.title}</h1>
-        {post.description && <p className="article-head__sub">{post.description}</p>}
+        <ChapterMark name="blog" label={formatMonth(post.date)} />
+        <h1>{smarten(post.title)}</h1>
+        {post.description && <p className="article-head__sub">{smarten(post.description)}</p>}
         <p className="article-head__meta">
           {/* Hover or focus swaps the estimate for the word count. */}
           <span className="flip flip--self" tabIndex={0}>
@@ -92,7 +92,7 @@ export default function BlogPost() {
       </header>
 
       <article className="prose article">
-        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeDropCap]} components={{ pre: CodeBlock }}>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeDropCap, rehypeTypography]} components={{ pre: CodeBlock }}>
           {stripLeadingTitle(post.content)}
         </ReactMarkdown>
         <Fin />

@@ -28,8 +28,8 @@ export default function Home() {
         <p className="intro__line">A data engineer by profession and a lit major by pretension.</p>
         <div className="prose intro__body">
           <p>
-            In data engineering, we're essentially plumbers, so you'll usually find me laying down pipelines
-            and tightening the nuts and bolts. Though a leak happens more often than I'd like to admit.
+            In data engineering, we’re essentially plumbers, so you’ll usually find me laying down pipelines
+            and tightening the nuts and bolts. Though a leak happens more often than I’d like to admit.
           </p>
           <p>
             {/* "Incubyte" rolls in like a slot machine: dev → staging → prod → Incubyte. */}

@@ -16,7 +16,7 @@ export default function Works() {
   useTitle("work");
 
   return (
-    <Chapter name="work" intro="where i have worked, and what i have built on the side.">
+    <Chapter name="work">
       <section className="group" aria-labelledby="experience-label">
         <p id="experience-label" className="label">experience</p>
         {experience.map((job) => (
