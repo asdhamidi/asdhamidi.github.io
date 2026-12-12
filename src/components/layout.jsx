@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Icon from "./icon";
-import { CountUp, Odometer, ThemeIcon, reduceMotion } from "./fx";
+import { CountUp, ThemeIcon, reduceMotion } from "./fx";
 import { chapters, chapter } from "../data/chapters";
 import { links } from "../data/site";
 import resumePDF from "../assets/Asadullah_Hamidi_Resume.pdf";
@@ -10,7 +10,6 @@ export function Header({ theme, toggleTheme }) {
   const { pathname } = useLocation();
   // Breadcrumb: every segment but the last links back up the path.
   const parts = pathname.replace(/\/$/, "").split("/").filter(Boolean);
-  const crumbChars = parts.reduce((n, p) => n + p.length + 1, 0);
 
   // A thin accent bar under the current nav link glides to the new one.
   const navRef = useRef(null);
@@ -38,7 +37,7 @@ export function Header({ theme, toggleTheme }) {
           <span className="wordmark__dot accent">.</span>
         </Link>
         {parts.length > 0 && (
-          <nav className="crumb" aria-label="Breadcrumb" key={pathname} style={{ "--chars": crumbChars, "--dur": `${Math.min(crumbChars * 30, 280)}ms` }}>
+          <nav className="crumb" aria-label="Breadcrumb" key={pathname} >
             {parts.map((part, i) => {
               const to = "/" + parts.slice(0, i + 1).join("/");
               const last = i === parts.length - 1;
@@ -263,17 +262,12 @@ export function Leader({ to, href, title, note, aside, asideBack, size = "md" })
   return <div className={className}>{body}</div>;
 }
 
-// "chapter 02", with the number rolling up like an odometer; `suffix`
-// adds text after it (" · March 2025").
-export function ChapterMark({ name, suffix = "" }) {
-  const c = chapter(name);
+// The chapter's icon, with an optional label after it ("October 2026").
+export function ChapterMark({ name, label }) {
   return (
     <div className="chapter-mark">
       <Icon name={name} />
-      <span>
-        chapter <Odometer value={c.number} />
-        {suffix}
-      </span>
+      {label && <span>{label}</span>}
     </div>
   );
 }

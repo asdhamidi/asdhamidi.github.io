@@ -75,7 +75,7 @@ export default function BlogPost() {
     <>
       <ReadingProgress />
       <header className="article-head">
-        <ChapterMark name="blog" suffix={` · ${formatMonth(post.date)}`} />
+        <ChapterMark name="blog" label={formatMonth(post.date)} />
         <h1>{post.title}</h1>
         {post.description && <p className="article-head__sub">{post.description}</p>}
         <p className="article-head__meta">

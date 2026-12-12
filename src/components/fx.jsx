@@ -26,24 +26,6 @@ export function CountUp({ value }) {
   return <span aria-label={value}>{n}</span>;
 }
 
-// "02" rolls up from 00 like an odometer: each digit spins one full turn
-// and stops on its value.
-export function Odometer({ value }) {
-  return (
-    <span className="odo" aria-label={value} role="img">
-      {value.split("").map((d, i) => (
-        <span key={i} className="odo__digit" aria-hidden="true" style={{ "--d": Number(d), "--i": i }}>
-          <span className="odo__strip">
-            {Array.from({ length: 20 }, (_, n) => (
-              <span key={n}>{n % 10}</span>
-            ))}
-          </span>
-        </span>
-      ))}
-    </span>
-  );
-}
-
 // A tiny DAG (four nodes, four edges) that draws itself when its row is hovered.
 export function DagIcon() {
   return (

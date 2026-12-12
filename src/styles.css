@@ -479,14 +479,6 @@ a.leader:hover .leader__aside,
 :is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(12) { --i: 11; }
 :is(.intro, .intro__head, .chapter__head, .chapter__body, .group, .two-col, .article-head, .not-found) > :nth-child(n+13) { --i: 12; }
 
-/* 2. Chapter number: an odometer rolls a full turn and stops on the digit. */
-.chapter-mark { line-height: 1.2; }
-.odo { display: inline-flex; }
-.odo__digit { display: inline-block; height: 1.2em; overflow: hidden; vertical-align: top; }
-.odo__strip { display: flex; flex-direction: column; transform: translateY(calc((var(--d) + 10) * -1.2em)); animation: odo-roll 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 140ms + 150ms); }
-.odo__strip > span { height: 1.2em; }
-@keyframes odo-roll { from { transform: translateY(0); } }
-
 /* 4. Nav: an accent bar glides under the current link. */
 .site-header__nav nav { position: relative; }
 .nav-bar {
@@ -496,9 +488,9 @@ a.leader:hover .leader__aside,
 }
 .nav-bar.is-off { opacity: 0; }
 
-/* 5. Path types itself in after "a." on every page change. */
-.crumb { clip-path: inset(0 100% 0 0); animation: type-in var(--dur, 240ms) steps(var(--chars, 6), end) 0.05s forwards; }
-@keyframes type-in { to { clip-path: inset(0 0 0 0); } }
+/* 5. Path slides out from behind "a." on every page change. */
+.crumb { animation: crumb-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes crumb-in { from { opacity: 0; transform: translateX(-6px); } }
 
 /* 10. "Incubyte" rolls in like a slot machine reel. */
 .slot { display: inline-block; height: 1.75em; overflow: hidden; vertical-align: top; }
