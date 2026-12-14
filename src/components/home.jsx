@@ -1,5 +1,6 @@
 import useTitle from "../hooks/use-title";
-import asadPic from "../assets/asad.jpg";
+import asadPic from "../assets/asad-photo.jpg";
+import Seal from "./seal";
 
 export default function Home() {
   useTitle(null);
@@ -8,12 +9,10 @@ export default function Home() {
     <>
       <section className="intro">
         <div className="intro__head">
-          {/* Hovering the photo draws a ring round it, then erases it. */}
           <span className="intro__pic-wrap">
             <img src={asadPic} alt="Asad" className="intro__pic" />
-            <svg className="intro__ring" viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="50" r="48.5" pathLength="100" />
-            </svg>
+            {/* The same seal that closes every post, pressed on the corner. */}
+            <Seal size={32} className="intro__seal" />
           </span>
           {/* Hovering the greeting turns the "." into a "!". */}
           <h1 className="intro__greet" aria-label="Hey, I am Asad.">

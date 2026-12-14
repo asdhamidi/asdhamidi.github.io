@@ -13,3 +13,14 @@ export const chapters = [
 ];
 
 export const chapter = (key) => chapters.find((c) => c.key === key);
+
+// Each chapter's name in Hindi and in Urdu, set side by side under the
+// English one: the two scripts of the books on my shelf.
+export const tongues = {
+  about: { hi: "परिचय", ur: "تعارف" },
+  work: { hi: "काम", ur: "کام" },
+  books: { hi: "किताबें", ur: "کتابیں" },
+  blog: { hi: "लेखन", ur: "تحریریں" },
+  chess: { hi: "शतरंज", ur: "شطرنج" },
+  colophon: { hi: "बनावट", ur: "بناوٹ" },
+};
