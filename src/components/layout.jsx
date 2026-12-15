@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Icon from "./icon";
 import { ThemeIcon, reduceMotion } from "./fx";
-import { chapters, chapter } from "../data/chapters";
+import { chapters, chapter, tongues } from "../data/chapters";
 import { links } from "../data/site";
 import resumePDF from "../assets/Asadullah_Hamidi_Resume.pdf";
 
@@ -287,10 +287,18 @@ export function ChapterMark({ name, label }) {
 export function Chapter({ name, title, intro, children }) {
   // Pages outside the four chapters (the colophon) pass their own title.
   const c = chapter(name) ?? {};
+  const t = tongues[name];
   return (
     <section className={`chapter chapter--${name}`}>
       <div className="chapter__head">
         <h1>{title ?? c.title}</h1>
+        {t && (
+          <p className="tongues">
+            <span lang="hi">{t.hi}</span>
+            <span className="tongues__dot" aria-hidden="true">·</span>
+            <span lang="ur" dir="rtl">{t.ur}</span>
+          </p>
+        )}
         {(intro ?? c.line) && <p className="chapter__intro">{intro ?? c.line}</p>}
       </div>
       <div className="chapter__body">{children}</div>

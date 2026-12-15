@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Chapter } from "./layout";
+import Seal from "./seal";
 import { links } from "../data/site";
 import useTitle from "../hooks/use-title";
 
@@ -53,7 +54,36 @@ export default function About() {
           parts personal essays and overthinking out loud.
         </p>
       </div>
-      <p className="based">based in Muzaffarpur, Bihar</p>
+      <figure className="sher">
+        <div className="sher__pair">
+          <blockquote lang="hi">
+            कल कोई मुझको याद करे,
+            <br />
+            क्यूँ कोई मुझको याद करे,
+            <br />
+            मसरूफ़ ज़माना मेरे लिए
+            <br />
+            क्यूँ वक़्त अपना बर्बाद करे
+          </blockquote>
+          <blockquote lang="ur" dir="rtl">
+            کل کوئی مجھ کو یاد کرے،
+            <br />
+            کیوں کوئی مجھ کو یاد کرے،
+            <br />
+            مصروف زمانہ میرے لیے
+            <br />
+            کیوں وقت اپنا برباد کرے
+          </blockquote>
+        </div>
+        <figcaption>
+          why should anyone remember me tomorrow? why should a busy world waste its time on me?
+          <span className="sher__poet">sahir ludhianvi</span>
+        </figcaption>
+      </figure>
+      <div className="signed">
+        <Seal />
+        <p className="based">based in Muzaffarpur, Bihar</p>
+      </div>
     </Chapter>
   );
 }

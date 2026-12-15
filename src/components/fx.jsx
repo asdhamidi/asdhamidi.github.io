@@ -2,6 +2,7 @@
 // the plain text is always present for screen readers, and motion is skipped
 // when the visitor prefers reduced motion.
 import { useEffect, useRef, useState } from "react";
+import Seal from "./seal";
 
 export const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -107,7 +108,7 @@ export function Fin() {
   }, []);
   return (
     <p ref={ref} className={`fin${seen ? " is-in" : ""}`}>
-      <span aria-hidden="true">∎</span> fin.
+      <Seal size={34} /> <span>fin.</span>
     </p>
   );
 }

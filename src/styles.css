@@ -264,35 +264,7 @@ a.leader:hover .leader__aside,
   object-fit: cover;
   filter: grayscale(0.15);
 }
-/* Photo ring: drawn clockwise from the top on hover, then erased. */
 .intro__pic-wrap { position: relative; display: inline-flex; flex-shrink: 0; border-radius: 50%; }
-.intro__ring {
-  position: absolute;
-  inset: -7px;
-  width: calc(100% + 14px);
-  height: calc(100% + 14px);
-  transform: rotate(-90deg);
-  pointer-events: none;
-}
-.intro__ring circle {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-}
-.intro__pic-wrap:hover .intro__ring { animation: ring-spin 1.2s cubic-bezier(0.6, 0, 0.4, 1); }
-.intro__pic-wrap:hover .intro__ring circle { animation: ring-draw 1.2s cubic-bezier(0.6, 0, 0.4, 1); }
-@keyframes ring-draw {
-  0%   { stroke-dashoffset: 100; }
-  50%  { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: -100; }
-}
-@keyframes ring-spin {
-  from { transform: rotate(-90deg); }
-  to   { transform: rotate(270deg); }
-}
 
 /* Greeting: the "." drops away and a "!" springs up in its place. */
 .bang { display: inline-grid; }
@@ -302,8 +274,6 @@ a.leader:hover .leader__aside,
 .intro__greet:hover .bang__mark { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro__pic-wrap:hover .intro__ring,
-  .intro__pic-wrap:hover .intro__ring circle { animation: none; }
   .bang > span { transition: none; }
 }
 
@@ -612,7 +582,8 @@ a.leader:hover .leader__text::after { opacity: 1; transform: none; }
 
 /* 27. "∎ fin." fades in at the end of a post. */
 .fin { margin-top: 24px; text-align: center; font-family: var(--mono); font-size: 13px; color: var(--muted); opacity: 0; transform: translateY(6px); transition: opacity 0.8s ease, transform 0.8s ease; }
-.fin span { color: var(--accent); }
+.fin { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.fin .seal { color: var(--accent); }
 .fin.is-in { opacity: 1; transform: none; }
 
 /* 28. Theme switch spreads from the toggle in a circle (see use-theme.js). */
@@ -802,7 +773,7 @@ a.leader:hover .nudge--right { transform: translateX(3px); }
 }
 
 /* ---------- About, chess, colophon extras ---------- */
-.based { margin-top: 28px; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+.based { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
 
 .chess-status { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .chess-source { display: flex; flex-direction: column; gap: 2px; margin-top: 40px; font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--muted); }
@@ -857,3 +828,39 @@ a.leader:hover .nudge--right { transform: translateX(3px); }
 .edition__date { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .edition.is-current .edition__date { color: var(--accent); }
 .edition__note { font-size: 13px; color: var(--muted); }
+
+/* ---------- Hindi and Urdu chapter names ---------- */
+:root { --hindi: "Tiro Devanagari Hindi", var(--book); --urdu: "Gulzar", var(--book); }
+.tongues { display: flex; align-items: center; gap: 12px; margin-top: -2px; color: var(--muted); font-size: 22px; line-height: 1; height: 34px; }
+.tongues [lang="hi"] { font-family: var(--hindi); }
+.tongues [lang="ur"] { font-family: var(--urdu); font-size: 1.05em; line-height: 1; position: relative; top: 0.08em; }
+.tongues__dot { color: var(--muted); opacity: 0.5; }
+
+/* ---------- Sahir's couplet on About, and the seal ---------- */
+.sher { margin: 48px 0 0; padding-top: 28px; border-top: 1px solid var(--rule); }
+.sher__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.sher blockquote { margin: 0; color: var(--ink); }
+.sher [lang="hi"] { font-family: var(--hindi); font-size: 19px; line-height: 1.75; }
+.sher [lang="ur"] { font-family: var(--urdu); font-size: 21px; line-height: 1.9; text-align: right; }
+.sher figcaption { margin-top: 18px; font-size: 14px; line-height: 1.6; color: var(--muted); font-style: italic; max-width: 52ch; }
+.sher__poet { display: block; margin-top: 4px; font-style: normal; font-family: var(--mono); font-size: 11px; }
+.sher__poet::before { content: "— "; }
+@media (max-width: 640px) { .sher__pair { grid-template-columns: 1fr; gap: 16px; } }
+
+.signed { display: flex; align-items: center; gap: 14px; margin-top: 40px; }
+.seal { position: relative; display: block; flex: none; width: calc(var(--seal) * var(--seal-scale, 1)); height: calc(var(--seal) * var(--seal-scale, 1)); color: var(--accent); transform: rotate(-4deg); perspective: 300px; cursor: default; outline: none; }
+.seal__card { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); }
+.seal__face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+.seal__back { transform: rotateY(180deg); }
+.seal__hi.seal__hi--sm { font-size: 9px; }
+.seal__ur.seal__ur--sm { font-size: 12px; }
+.seal__en { font-family: var(--mono); font-size: 7px; font-weight: 600; letter-spacing: 0.04em; }
+.seal:is(:hover, :focus-visible) .seal__card { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .seal__card { transition: none; } }
+/* A tad smaller on phones. */
+@media (max-width: 640px) { .seal { --seal-scale: 0.8; } }
+.seal__hi { font-family: var(--hindi); font-size: 12px; }
+.seal__ur { font-family: var(--urdu); font-size: 16px; }
+
+/* ---------- Home: the seal on the photo ---------- */
+.intro__seal { position: absolute; right: -6px; bottom: -4px; z-index: 1; }
