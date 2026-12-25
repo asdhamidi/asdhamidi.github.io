@@ -32,7 +32,7 @@ export default function Home() {
           </p>
           <p>
             {/* "Incubyte" rolls in like a slot machine: dev → staging → prod → Incubyte. */}
-            Currently, I am an Data Craftsperson @{" "}
+            Currently, I am a Data Craftsperson @{" "}
             <span className="slot">
               <span className="sr-only">Incubyte</span>
               <span className="slot__reel" aria-hidden="true">
